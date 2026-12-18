@@ -257,16 +257,25 @@ def fetch_mlb(year: int) -> list[dict]:
     return _cached_json(config.DATA_RAW / "events" / f"mlb_{year}.json", get, complete)
 
 
+# Set once stats.nba.com has failed every retry in this run; later seasons then skip the site
+# and go straight to the cache or the snapshot instead of waiting minutes per season.
+_nba_unreachable = False
+
+
 def fetch_nba(season: str, retries: int = 3) -> dict:
     """League schedule for a season such as ``2024-25`` via ``nba_api`` (cached, with retries)."""
     from nba_api.stats.endpoints import scheduleleaguev2
 
     def get() -> dict:
+        global _nba_unreachable
+        if _nba_unreachable:
+            raise ConnectionError("stats.nba.com unreachable earlier in this run; not retried")
         for attempt in range(retries):
             try:
                 return scheduleleaguev2.ScheduleLeagueV2(season=season, timeout=60).get_dict()
             except Exception as exc:  # nba_api raises plain requests/JSON errors
                 if attempt == retries - 1:
+                    _nba_unreachable = True
                     raise
                 wait = 2 ** (attempt + 1)
                 log.warning("nba_api %s failed (%s); retrying in %ss", season, exc, wait)

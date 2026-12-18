@@ -333,3 +333,28 @@ def test_snapshot_games_already_played_count_as_final(nba, tmp_path, monkeypatch
     out, _ = events.nba_games("2019-20")
     assert (out["status"].iloc[:-1] == "final").all()
     assert out["status"].iloc[-1] == "scheduled"
+
+
+def test_nba_site_skipped_after_first_failure_in_a_run(tmp_path, monkeypatch):
+    """stats.nba.com blocks cloud runners: after one season fails, don't wait on the rest."""
+    from nba_api.stats.endpoints import scheduleleaguev2
+
+    import config
+    from src.ingest import events
+
+    calls = []
+
+    def blocked(season, timeout):
+        calls.append(season)
+        raise ConnectionError("timed out")
+
+    monkeypatch.setattr(config, "DATA_RAW", tmp_path)
+    monkeypatch.setattr(events.time, "sleep", lambda s: None)
+    monkeypatch.setattr(events, "_nba_unreachable", False)
+    monkeypatch.setattr(scheduleleaguev2, "ScheduleLeagueV2", blocked)
+    with pytest.raises(ConnectionError):
+        events.fetch_nba("2019-20")
+    assert len(calls) == 3  # the first season still gets its retries
+    with pytest.raises(ConnectionError):
+        events.fetch_nba("2020-21")
+    assert len(calls) == 3  # later seasons skip the site
