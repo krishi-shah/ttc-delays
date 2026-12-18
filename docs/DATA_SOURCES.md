@@ -161,6 +161,39 @@ is in `reports/station_map.csv`. Segments written "A TO B" are assigned to stati
 Venue proximity: only Union (0.27 km), King (0.62 km) and St Andrew (0.65 km) are within 1 km of a venue, and only
 Union is within 0.5 km. 47 stations are more than 5 km away.
 
+## Weather: Environment and Climate Change Canada (checked 2026-12-18)
+
+**Source change.** The bulk CSV URL in the project brief
+(`climate.weather.gc.ca/climate_data/bulk_data_e.html?...`) now answers `302 Found` with a redirect to the
+historical-data search page, so it can no longer be scripted. The pipeline uses the official **OGC API** named in
+the brief as the alternative: `https://api.weather.gc.ca/collections/climate-hourly/items` and
+`.../climate-daily/items`, filtered by `CLIMATE_IDENTIFIER` and `datetime`, paged with `limit=10000` and `offset`
+(`config.WEATHER_API`).
+
+Stations (from the `climate-stations` collection; all have hourly and daily data through 2026-12-16):
+
+| station | ECCC station id | climate id | role |
+|---|---|---|---|
+| Toronto City (downtown, 43.67 N, 79.40 W) | 31688 | 6158355 | primary |
+| Billy Bishop Toronto City Airport | 48549 | 6158359 | fallback 1 |
+| Toronto Pearson Intl | 51459 | 6158731 | fallback 2 |
+
+* Gaps are filled column by column in that order (`src/ingest/weather.py::fill_gaps`). `source_station` records
+  which station supplied the temperature (hourly) or the snowfall (daily). Shares are in
+  `reports/metrics/weather_coverage.json`.
+* Toronto City is automated. It reports temperature, precipitation and snow on the ground, but not wind,
+  visibility or snowfall. Those come from Billy Bishop, then Pearson.
+* **Snowfall:** for winter days 2014 to 2026, Toronto City and Billy Bishop report `TOTAL_SNOW` 0% of the time and
+  Pearson about 99%. So `total_snow_cm`, and with it `snowstorm_day` (at least `config.SNOWSTORM_CM` = 10 cm),
+  comes from Pearson. Pearson recorded 32 such days from 2014 to 2026. Pearson is about 20 km northwest of
+  downtown, so a storm may be heavier or lighter downtown.
+* **Time zone:** hourly records carry `UTC_DATE` and `LOCAL_DATE`. `LOCAL_DATE` is Local Standard Time (UTC-5 all
+  year, no daylight saving). Timestamps are built from `UTC_DATE` and converted to `America/Toronto`; if
+  `UTC_DATE` is missing, `LOCAL_DATE` is read as fixed UTC-5. Snow on the ground is daily only and lives in
+  `weather_daily.parquet`.
+* Raw API records are cached per station-year in `data/raw/weather/`. A year saved before it ended is
+  re-downloaded once it is over a day old, so the current year never stays partial.
+
 ## Not yet verified
 
-Weather (ECCC), sports schedules (NHL, NBA, MLB) and GTFS contents are checked in later tasks and recorded here.
+Sports schedules (NHL, NBA, MLB) are checked in Task 7 and recorded here.

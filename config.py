@@ -119,8 +119,16 @@ IGNORED_COLUMNS: frozenset[str] = frozenset({"_id", "incident id"})
 # --- Weather ------------------------------------------------------------------
 SNOWSTORM_CM = 10.0
 EXTREME_COLD_C = -20.0
-WEATHER_PRIMARY_STATION = 31688  # Toronto City
-WEATHER_FALLBACK_STATIONS: list[int] = []  # Billy Bishop, Pearson; IDs verified in Task 6
+# ECCC OGC API (the bulk CSV URL now redirects to a search page; see docs/DATA_SOURCES.md).
+WEATHER_API = "https://api.weather.gc.ca/collections"
+# ECCC station id -> climate identifier (verified in the climate-stations collection, 2026-12-18).
+WEATHER_STATIONS: dict[int, str] = {
+    31688: "6158355",  # Toronto City (downtown; no snowfall, wind or visibility)
+    48549: "6158359",  # Billy Bishop Toronto City Airport
+    51459: "6158731",  # Toronto Pearson Intl (only station reporting daily snowfall)
+}
+WEATHER_PRIMARY_STATION = 31688
+WEATHER_FALLBACK_STATIONS: list[int] = [48549, 51459]  # gap-fill order
 
 # --- Events and venues ---------------------------------------------------------
 VENUES: dict[str, tuple[float, float]] = {
