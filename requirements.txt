@@ -1,0 +1,8 @@
+# Dashboard-only dependencies for Streamlit Community Cloud (versions from uv.lock).
+# The full pipeline uses pyproject.toml / uv.lock.
+streamlit==1.68.0
+pandas==3.1.2
+pyarrow==26.0.1
+numpy==2.4.6
+plotly==7.2.0
+pydeck==0.9.4

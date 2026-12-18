@@ -44,6 +44,9 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 # The first cell puts the repo root on sys.path before importing project modules.
 "notebooks/*.ipynb" = ["E402"]
+# Streamlit pages put the repo root on sys.path before importing project modules.
+"src/app/streamlit_app.py" = ["E402"]
+"src/app/pages/*.py" = ["E402"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
