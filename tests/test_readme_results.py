@@ -61,3 +61,15 @@ def test_update_readme_replaces_only_the_marked_section(tmp_path, k):
 def test_repo_readme_is_up_to_date():
     k = json.loads(KEY.read_text(encoding="utf-8"))
     assert render(k) in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_render_starts_with_a_summary_table_that_follows_the_numbers(k):
+    k["data"].update({"incidents": 272777, "first_year": 2014, "last_date": "2026-10-31"})
+    text = render(k)
+    assert text.index("| Question |") < text.index("- **Forecasting")
+    assert "272,777 delay incidents from 2014 to 2026-10-31" in text
+    row = next(ln for ln in text.splitlines() if ln.startswith("| Do home games"))
+    assert "No clear effect" in row
+    k["game_nights"].update(ci_low=0.01, ci_high=0.05)
+    row = next(ln for ln in render(k).splitlines() if ln.startswith("| Do home games"))
+    assert "Yes" in row

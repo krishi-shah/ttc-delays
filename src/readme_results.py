@@ -167,9 +167,70 @@ def _anomalies(a: dict) -> str:
     return text + f", and the detector finds {a['level_shifts']} lasting level shifts."
 
 
+def _summary(k: dict) -> str:
+    """Data line and a question / answer / evidence table, answers decided by the numbers."""
+    d, f, r, g, s, a = (k[x] for x in ("data", "forecast", "risk", "game_nights", "snow",
+                                        "anomalies"))  # fmt: skip
+    mae = f["mae"]
+    beats_mean = (
+        f["lightgbm_skill_vs_naive"] > f["hist_mean_skill_vs_naive"]
+        and f["folds_lightgbm_beats_hist_mean"] * 2 > f["n_folds"]
+    )
+    auc_l, auc_h = r["auc"]["lightgbm_risk"], r["auc"]["hist_rate"]
+    risk_wins = r["brier_skill"] > 0 and auc_l > auc_h
+    games_clear = not (g["ci_low"] <= 0 <= g["ci_high"])
+    c = g["closest"]
+    n_sig = s["n_significant"]
+    storms = s["by_line"][s["largest"]["line"]]["storm_days"]
+    thr = f"{r['threshold_min']:g}"
+    rows = [
+        (
+            "Can next week's delays be forecast?",
+            "Yes, better than repeating last week"
+            + ("" if beats_mean else ", but no better than a simple weekday-and-hour average"),
+            f"MAE {mae['lightgbm']:.2f} (LightGBM) vs {mae['hist_mean']:.2f} (average) vs "
+            f"{mae['seasonal_naive']:.2f} (last week)",
+        ),
+        (
+            f"Can hours with {thr}+ delay minutes be predicted?",
+            "Yes, better than the usual rate" if risk_wins else "No better than the usual rate",
+            f"AUC {auc_l:.3f} vs {auc_h:.3f}",
+        ),
+        (
+            "Do home games cause delays?",
+            f"Yes, within {g['radius_km']:g} km"
+            if games_clear
+            else f"No clear effect within {g['radius_km']:g} km"
+            + (f"; a small one at Union ({c['radius_km']:g} km)" if c["placebo_p"] == 0 else ""),
+            f"{g['effect']:.3f} min per station-hour ({g['ci_low']:.3f} to {g['ci_high']:.3f})",
+        ),
+        (
+            "Do snowstorms cause delays?",
+            "Estimates are positive, but none is statistically clear"
+            if n_sig == 0
+            else f"Yes, clearly on {n_sig} line{'s' if n_sig != 1 else ''}",
+            f"{s['smallest']['effect']:.0f} to {s['largest']['effect']:.0f} extra minutes a "
+            f"day, {storms} storms",
+        ),
+        (
+            "Do the biggest spikes match real events?",
+            f"{a['matched']} of the {a['top_n']} biggest do",
+            f"{a['level_shifts']} lasting level shifts found",
+        ),
+    ]
+    table = ["| Question | Answer | Evidence |", "|---|---|---|"]
+    table += [f"| {q} | {ans} | {ev} |" for q, ans, ev in rows]
+    head = f"Data: {d['incidents']:,} delay incidents from {d['first_year']} to {d['last_date']}."
+    return head + "\n\n" + "\n".join(table)
+
+
 def render(k: dict) -> str:
-    """The Key results bullets (without markers)."""
+    """The Key results section (without markers): a summary table, then the details."""
     lines = [
+        _summary(k),
+        "",
+        "Details:",
+        "",
         _forecast(k["forecast"]),
         _risk(k["risk"]),
         *_games(k["game_nights"]),
