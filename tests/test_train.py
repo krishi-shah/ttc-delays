@@ -24,6 +24,7 @@ def test_train_quick_writes_reports(tmp_reports):
         "backtest_predictions.parquet",
         "forecast_next_week.parquet",
         "shap_importance.csv",
+        "forecast_results_observed_weather.csv",
     ]:
         assert (m / name).exists(), name
     res = pd.read_csv(m / "forecast_results.csv")
@@ -59,3 +60,18 @@ def test_future_frame_uses_climatology_and_known_lags():
     assert first["lag_168"] == yu.loc[first["timestamp"] - pd.Timedelta(hours=168)]
     assert fut["temp_c"].notna().all()
     assert "delay_minutes" not in fut.columns
+
+
+@pytest.mark.slow
+def test_risk_quick_writes_reports(tmp_reports):
+    from src.models import risk
+
+    res = risk.main(["--quick", "--panel", str(config.DATA_SAMPLE / "panel_sample.parquet")])
+    m = tmp_reports / "metrics"
+    assert set(res["model"]) == {"hist_rate", "lightgbm_risk"}
+    assert (m / "risk_results.csv").exists() and (m / "risk_predictions.parquet").exists()
+    nxt = pd.read_parquet(m / "risk_next_week.parquet")
+    assert list(nxt.columns) == ["line", "timestamp", "p_major"]
+    assert len(nxt) == len(config.FORECAST_LINES) * 168
+    assert nxt["p_major"].between(0, 1).all()
+    assert (tmp_reports / "figures" / "risk_calibration.png").exists()

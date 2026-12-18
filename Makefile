@@ -8,6 +8,7 @@ data:
 
 train:
 	uv run python -m src.models.train
+	uv run python -m src.models.risk
 	uv run python -m src.app.bundle
 
 causal:

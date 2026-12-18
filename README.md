@@ -20,12 +20,19 @@ anomaly detection checked against the public record.**
 Every number below is read from `reports/key_results.json` (`python -m src.report_numbers`), and
 `tests/test_readme.py` checks that they match.
 
-- **Forecasting: better than "same as last week", but not better than a simple average.** Over
-  13 weekly backtest folds, LightGBM cuts hourly MAE by 22.4% compared with repeating the same
-  hour last week (3.04 vs 3.92 minutes), and wins all 13 folds. However, a historical average for
-  each weekday and hour does just as well (22.9% better than last week, MAE 3.02), and LightGBM
-  beats it in only 6 of 13 folds. Most of what can be predicted is the weekly rhythm. The
-  80% forecast interval covers 92.7% of hours, so it is wider than it needs to be.
+- **Forecasting: better than "same as last week", but not better than a simple average.**
+  Using only what is known a week ahead (typical weather for the time of year, not the real
+  weather), LightGBM cuts hourly MAE by 22.3% compared with repeating the same hour last week
+  (3.05 vs 3.92 minutes), and wins all 13 weekly backtest folds. However, a historical average
+  for each weekday and hour does slightly better (22.9%, MAE 3.02), and LightGBM beats it in
+  only 6 of 13 folds. Knowing the week's real weather would barely help (22.4%). Most of what can
+  be predicted is the weekly rhythm. The 80% forecast interval covers 92.8% of hours, so it
+  is wider than it needs to be.
+- **Major delays can't be predicted better than the usual rate for each weekday and hour.**
+  A LightGBM classifier for hours with 15+ delay minutes (3.8% of hours) ranks risky hours
+  about as well as the historical weekday-and-hour rate (AUC 0.741 vs 0.736), and its
+  probabilities are 0.4% less accurate (Brier score). Major delays look like one-off incidents
+  that the calendar, weather and recent delays cannot foresee.
 - **Game nights: no clear effect at the main 1 km radius.** At the 3 stations within 1 km of
   Scotiabank Arena and Rogers Centre, home games add an estimated 0.016 delay minutes per
   station-hour (confidence interval -0.020 to 0.053; placebo p = 0.095 from 200 placebo
@@ -37,6 +44,9 @@ Every number below is read from `reports/key_results.json` (`python -m src.repor
   with matched calm days, storm days average from 3 extra delay minutes on Sheppard up to 98 on
   Yonge-University. All the confidence intervals include zero across 31 storms: a few storms
   shut down whole sections of a line, but most storm days look ordinary.
+- **Unusual weeks match real events.** 4 of the 5 biggest station spikes line up with
+  documented events (two major snowstorms, including Toronto's record single-day snowfall, and
+  a Scarborough RT shutdown), and the detector finds 48 lasting level shifts.
 
 ## Data sources
 
@@ -57,11 +67,14 @@ are in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - **Cleaning:** the yearly delay files are merged into one schema. Free-text station names are
   matched to GTFS stations, and mis-encoded cause descriptions are repaired.
 - **Forecasting:** the target is delay minutes per line and hour for Lines 1, 2 and 4. Features
-  are calendar, lag, weather and event features. Lag features never look inside the test week,
-  but weather uses the observed values, so the model scores are an upper bound on real
-  forecasting accuracy (see METHODOLOGY).
-  Seasonal naive, historical mean, Prophet and LightGBM (Tweedie loss, plus quantile models for
-  intervals) are compared in a rolling-origin backtest. The COVID period is left out of training.
+  are calendar, lag, weather and event features, all limited to what is known a week ahead:
+  lags never look inside the test week, and the test week's weather is replaced by the recent
+  average for that hour of the week. Seasonal naive, historical mean, Prophet and LightGBM
+  (Tweedie loss, plus quantile models for intervals) are compared in a rolling-origin backtest.
+  The COVID period is left out of training.
+- **Major-delay risk:** a LightGBM classifier for hours with 15+ delay minutes, on the same folds
+  and features, scored on ranking (AUC, hit rate in the riskiest 10% of hours) and probability
+  accuracy (Brier score) against the historical weekday-and-hour rate.
 - **Game nights:** two-way fixed-effects difference in differences on station-hours, with stations
   near the arenas compared against stations more than 5 km away. Includes an event study, a
   placebo test that moves games to random dates, and robustness checks at other radii.
@@ -96,8 +109,9 @@ entrypoint.
 
 ## Limitations and next steps
 
-- **Forecast value:** LightGBM does not clearly beat a weekday-and-hour average. Better gains
-  probably need features the logs lack, such as planned closures, crowding or train counts.
+- **Forecast value:** neither the minutes forecast nor the major-delay risk model beats a
+  weekday-and-hour average. Better gains probably need features the logs lack, such as planned
+  closures, crowding, train counts or equipment age.
 - **Game nights:** only a few stations are treated, so standard errors clustered by station are
   unreliable; the placebo test is the main evidence. There is no attendance data, and game end
   times are assumed to be start + 3 hours.

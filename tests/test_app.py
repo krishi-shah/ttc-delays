@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -23,8 +24,8 @@ def sample_bundle(tmp_path_factory):
     return out
 
 
-def test_five_pages():
-    assert len(PAGES) == 5
+def test_six_pages():
+    assert len(PAGES) == 6
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.stem)
@@ -106,3 +107,81 @@ def test_did_sentence_flags_placebo_hint():
 
     s = did_sentence(_did(0.0154, -0.0032, 0.0339, 0.01, n=8, radius=2.0))
     assert "no clear effect" in s and "placebo test hints" in s
+
+
+KEY = {
+    "data": {
+        "incidents": 272777,
+        "years_covered": 13,
+        "first_year": 2014,
+        "last_date": "2026-10-31",
+        "delay_minutes": 1,
+    },
+    "forecast": {
+        "lightgbm_skill_vs_naive": 0.21,
+        "hist_mean_skill_vs_naive": 0.229,
+        "lightgbm_skill_observed_weather": 0.224,
+        "n_folds": 13,
+        "folds_lightgbm_beats_hist_mean": 5,
+    },
+    "risk": {
+        "threshold_min": 15,
+        "base_rate": 0.045,
+        "brier_skill": 0.03,
+        "auc": {"hist_rate": 0.70, "lightgbm_risk": 0.74},
+        "precision_top": {"hist_rate": 0.15, "lightgbm_risk": 0.19},
+        "lift_top": {"hist_rate": 3.3, "lightgbm_risk": 4.2},
+        "n_folds": 13,
+    },
+    "game_nights": {
+        "effect": 0.016,
+        "ci_low": -0.02,
+        "ci_high": 0.053,
+        "placebo_p": 0.095,
+        "treated_stations": 3,
+        "radius_km": 1.0,
+        "closest": {"effect": 0.06, "pct_of_baseline": 0.39, "placebo_p": 0.0},
+        "placebo_draws": 200,
+    },
+    "snow": {
+        "n_significant": 0,
+        "largest": {"line": "YU", "effect": 97.6},
+        "smallest": {"line": "SHP", "effect": 3.3},
+    },
+    "anomalies": {"top_checked": 5, "matched": 4, "level_shifts": 48},
+}
+
+
+def test_findings_are_built_from_key_results():
+    from src.app.data import findings
+
+    f = findings(KEY)
+    assert set(f) == {
+        "Forecasting",
+        "Major-delay risk",
+        "Game nights",
+        "Snowstorms",
+        "Unusual weeks",
+    }
+    assert "21%" in f["Forecasting"] and "22.9%" in f["Forecasting"]
+    assert "4.2" in f["Major-delay risk"] and "15" in f["Major-delay risk"]
+    assert "no clear" in f["Game nights"].lower()
+    assert "4 of 5" in f["Unusual weeks"]
+    assert "98" in f["Snowstorms"] and "none" in f["Snowstorms"].lower()
+
+
+def test_risk_finding_admits_when_model_does_not_beat_baseline():
+    from src.app.data import findings
+
+    k = json.loads(json.dumps(KEY))
+    k["risk"]["brier_skill"] = -0.01
+    k["risk"]["auc"]["lightgbm_risk"] = 0.69
+    assert "does not beat" in findings(k)["Major-delay risk"]
+
+
+def test_station_title_case():
+    from src.app.data import station_title
+
+    assert station_title("MCCOWAN") == "McCowan"
+    assert station_title("SHEPPARD WEST") == "Sheppard West"
+    assert station_title("ST GEORGE") == "St George"

@@ -1,0 +1,6 @@
+station,week_start,what_happened,status,source
+MCCOWAN,2015-02-16,"A 999-minute high-voltage incident on 17 Feb shut the Scarborough RT.",Matched,https://toronto.ctvnews.ca/scarborough-rt-shuts-down-again-despite-recently-slowing-trains-1.2262889
+SHEPPARD WEST,2025-02-10,"A 900-minute weather incident on 16 Feb during the February 2025 storms; Line 1 was closed between Eglinton and Bloor-Yonge.",Matched,https://cp24.com/weather/2025/02/16/live-updates-another-major-snowstorm-hits-the-gtha
+WOODBINE,2026-01-26,"An 827-minute ice and snow incident on 26 Jan, the day after Toronto's largest single-day snowfall on record.",Matched,https://www.cp24.com/local/toronto/2026/01/26/toronto-transit-pearson-airport-facing-disruptions-following-massive-snowfall/
+EGLINTON,2025-02-10,"An 807-minute weather incident on 16 Feb, the same storm and Line 1 closure as Sheppard West.",Matched,https://ttc.ca/news/2025/February/TTC-monitoring-weekend-weather
+KENNEDY,2015-03-02,"A 389-minute weather or major-event incident on 4 Mar. Not independently confirmed.",Not confirmed,

@@ -70,3 +70,21 @@ def test_over_limit_raises(tmp_path):
     stations = pd.read_parquet(config.DATA_SAMPLE / "stations_sample.parquet")
     with pytest.raises(ValueError, match="MB"):
         build_bundle(tmp_path, delays=delays, stations=stations, max_bytes=1000)
+
+
+def test_station_weekly_matches_anomaly_detector(bundle):
+    from src.anomaly.detect import flag_spikes, weekly_station_minutes
+
+    out, _, delays = bundle
+    sw = pd.read_parquet(out / "station_weekly.parquet")
+    expect = flag_spikes(weekly_station_minutes(delays))
+    assert len(sw) == len(expect)
+    assert sw["minutes"].sum() == expect["minutes"].sum()
+    assert sw["is_spike"].sum() == expect["is_spike"].sum()
+
+
+def test_bundle_key_results_use_bundle_headline(bundle):
+    out, _, delays = bundle
+    k = json.loads((out / "key_results.json").read_text())
+    assert k["data"]["incidents"] == len(delays)
+    assert {"forecast", "risk", "game_nights", "snow", "anomalies"} <= set(k)

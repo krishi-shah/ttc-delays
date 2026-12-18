@@ -20,8 +20,23 @@ import config
 log = logging.getLogger(__name__)
 
 MAX_BYTES = 25 * 1024**2
-COPIED_METRICS = ("did_results.csv", "snow_effects.csv", "forecast_results.csv")
-COPIED_FIGURES = ("shap_summary.png", "event_study_games.png", "snow_effects.png")
+COPIED_METRICS = (
+    "did_results.csv",
+    "snow_effects.csv",
+    "forecast_results.csv",
+    "forecast_results_observed_weather.csv",
+    "risk_results.csv",
+    "risk_next_week.parquet",
+    "anomalies.csv",
+    "level_shifts.csv",
+)
+COPIED_FIGURES = (
+    "shap_summary.png",
+    "event_study_games.png",
+    "snow_effects.png",
+    "risk_calibration.png",
+)
+COPIED_REPORTS = ("anomaly_context.csv",)
 BUNDLE_FILES = (
     "hour_dow_heatmap.parquet",
     "station_year_cause.parquet",
@@ -29,8 +44,11 @@ BUNDLE_FILES = (
     "last_week_actuals.parquet",
     "top_causes.parquet",
     "headline.json",
+    "key_results.json",
+    "station_weekly.parquet",
     *COPIED_METRICS,
     *COPIED_FIGURES,
+    *COPIED_REPORTS,
 )
 TOP_CAUSES_PER_LINE = 15
 
@@ -106,6 +124,14 @@ def top_causes(delays: pd.DataFrame, n: int = TOP_CAUSES_PER_LINE) -> pd.DataFra
     return g.groupby("line").head(n).reset_index(drop=True)
 
 
+def station_weekly(delays: pd.DataFrame) -> pd.DataFrame:
+    """Weekly delay minutes per station with the anomaly detector's threshold and spike flag."""
+    from src.anomaly.detect import flag_spikes, weekly_station_minutes
+
+    cols = ["station", "week_start", "minutes", "threshold", "is_spike"]
+    return flag_spikes(weekly_station_minutes(delays))[cols]
+
+
 def headline(delays: pd.DataFrame) -> dict:
     local = _local(delays["timestamp"])
     return {
@@ -138,12 +164,20 @@ def build_bundle(
     station_year_cause(delays, stations).to_parquet(out / "station_year_cause.parquet", index=False)
     last_week_actuals(delays).to_parquet(out / "last_week_actuals.parquet", index=False)
     top_causes(delays).to_parquet(out / "top_causes.parquet", index=False)
-    (out / "headline.json").write_text(json.dumps(headline(delays), indent=2), encoding="utf-8")
+    head = headline(delays)
+    (out / "headline.json").write_text(json.dumps(head, indent=2), encoding="utf-8")
     shutil.copyfile(metrics / "forecast_next_week.parquet", out / "forecast_next_week.parquet")
     for name in COPIED_METRICS:
         shutil.copyfile(metrics / name, out / name)
     for name in COPIED_FIGURES:
         shutil.copyfile(figures / name, out / name)
+    for name in COPIED_REPORTS:
+        shutil.copyfile(metrics.parent / name, out / name)
+    station_weekly(delays).to_parquet(out / "station_weekly.parquet", index=False)
+    from src.report_numbers import key_results
+
+    k = key_results(metrics.parent, headline=head)
+    (out / "key_results.json").write_text(json.dumps(k, indent=2), encoding="utf-8")
     sizes = {name: (out / name).stat().st_size for name in BUNDLE_FILES}
     total = sum(sizes.values())
     if total > max_bytes:

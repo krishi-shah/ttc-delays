@@ -16,6 +16,9 @@ import pandas as pd
 import config
 from src.features.build import LAG_COLS
 
+CLIMATE_COLS = ["temp_c", "precip_mm", "snow_on_ground_cm"]
+CLIMATE_WEEKS = 4
+
 TZ = config.TZ
 TARGET = "delay_minutes"
 NAIVE = "seasonal_naive"
@@ -74,6 +77,34 @@ def split(panel: pd.DataFrame, origin: pd.Timestamp) -> tuple[pd.DataFrame, pd.D
     return train, test
 
 
+def climatology_weather(
+    history: pd.DataFrame, rows: pd.DataFrame, weeks: int = CLIMATE_WEEKS
+) -> pd.DataFrame:
+    """Replace the weather in ``rows`` with what a forecaster could know in advance: the mean
+    of the last ``weeks`` weeks of ``history`` at the same hour of the week. Snowstorm days
+    cannot be known ahead, so they are 0; ``extreme_cold`` follows the climatological
+    temperature. Everything else in ``rows`` is unchanged."""
+    last = history["timestamp"].max()
+    recent = history[history["timestamp"] > last - pd.Timedelta(weeks=weeks)]
+    recent = recent.drop_duplicates("timestamp")
+    cols = [c for c in CLIMATE_COLS if c in history.columns]
+
+    def how(ts: pd.Series) -> np.ndarray:
+        local = ts.dt.tz_convert(TZ)
+        return (local.dt.day_of_week * 24 + local.dt.hour).to_numpy()
+
+    clim = recent[cols].groupby(how(recent["timestamp"])).mean()
+    out = rows.copy()
+    key = how(out["timestamp"])
+    for c in cols:
+        out[c] = pd.Series(key, index=out.index).map(clim[c]).fillna(recent[c].mean()).to_numpy()
+    if cols:
+        out["snowstorm_day"] = np.int8(0)
+    if "temp_c" in cols:
+        out["extreme_cold"] = (out["temp_c"] < config.EXTREME_COLD_C).astype("int8")
+    return out
+
+
 def mae(y, yhat) -> float:
     return float(np.mean(np.abs(np.asarray(y, float) - np.asarray(yhat, float))))
 
@@ -88,13 +119,24 @@ def skill(mae_model: float, mae_naive: float) -> float:
 
 
 def backtest(
-    models: Sequence[Forecaster], panel: pd.DataFrame, origins: Sequence[pd.Timestamp]
+    models: Sequence[Forecaster],
+    panel: pd.DataFrame,
+    origins: Sequence[pd.Timestamp],
+    weather: str = "climatology",
 ) -> pd.DataFrame:
     """Fit each model per origin and predict the next week. `predict` never sees the target.
-    Models exposing `predict_interval(future) -> (lo, hi)` also get yhat_lo / yhat_hi."""
+    Models exposing `predict_interval(future) -> (lo, hi)` also get yhat_lo / yhat_hi.
+
+    ``weather="climatology"`` (default) gives models only weather knowable at the origin
+    (see `climatology_weather`); ``"observed"`` uses the actual weather of the test week,
+    which makes scores an upper bound on real forecasting accuracy."""
+    if weather not in {"climatology", "observed"}:
+        raise ValueError(f"weather must be 'climatology' or 'observed', not {weather!r}")
     out = []
     for origin in origins:
         train, test = split(panel, origin)
+        if weather == "climatology":
+            test = climatology_weather(train, test)
         future = test.drop(columns=[TARGET, "incident_count"], errors="ignore")
         for model in models:
             model.fit(train)
@@ -108,7 +150,7 @@ def backtest(
                     "yhat": np.clip(np.asarray(model.predict(future), float), 0, None),
                 }
             )
-            if hasattr(model, "predict_interval"):
+            if callable(getattr(model, "predict_interval", None)):
                 lo, hi = model.predict_interval(future)
                 res["yhat_lo"] = np.clip(np.asarray(lo, float), 0, None)
                 res["yhat_hi"] = np.clip(np.asarray(hi, float), 0, None)

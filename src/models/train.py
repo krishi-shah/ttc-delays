@@ -5,6 +5,7 @@ Run: ``python -m src.models.train`` (``make train``) on ``data/processed/panel_l
 
 Outputs (under ``reports/``): metrics/forecast_results.csv, metrics/interval_coverage.csv,
 metrics/backtest_predictions.parquet, metrics/forecast_next_week.parquet,
+metrics/forecast_results_observed_weather.csv (upper bound with the test week's real weather),
 metrics/shap_importance.csv, figures/shap_summary.png, figures/forecast_week_<line>.png.
 """
 
@@ -20,7 +21,13 @@ import pandas as pd
 import config
 from src.features.build import FEATURES, add_calendar, add_events, add_lags
 from src.models.baselines import HistoricalMean, SeasonalNaive
-from src.models.evaluate import backtest, in_covid_window, make_origins, summarize
+from src.models.evaluate import (
+    backtest,
+    climatology_weather,
+    in_covid_window,
+    make_origins,
+    summarize,
+)
 from src.models.gbm import LGBMForecaster, interval_coverage
 from src.models.prophet_model import ProphetForecaster
 
@@ -29,8 +36,6 @@ log = logging.getLogger(__name__)
 TZ = config.TZ
 NOMINAL = 0.8
 SHAP_SAMPLE = 20_000
-CLIMATE_COLS = ["temp_c", "precip_mm", "snow_on_ground_cm"]
-CLIMATE_WEEKS = 4
 
 
 def _metrics_dir() -> Path:
@@ -153,15 +158,7 @@ def future_frame(panel: pd.DataFrame, events: pd.DataFrame | None) -> pd.DataFra
     fut = both[both["timestamp"] > last].drop(columns="delay_minutes")
     fut = add_calendar(fut)
 
-    recent = panel[panel["timestamp"] > last - pd.Timedelta(weeks=CLIMATE_WEEKS)]
-    recent = recent.drop_duplicates("timestamp")
-    key = recent["timestamp"].dt.day_of_week * 24 + recent["timestamp"].dt.hour
-    clim = recent[CLIMATE_COLS].groupby(key.to_numpy()).mean()
-    fkey = fut["timestamp"].dt.day_of_week * 24 + fut["timestamp"].dt.hour
-    for c in CLIMATE_COLS:
-        fut[c] = fkey.map(clim[c]).to_numpy()
-    fut["snowstorm_day"] = np.int8(0)
-    fut["extreme_cold"] = (fut["temp_c"] < config.EXTREME_COLD_C).astype("int8")
+    fut = climatology_weather(panel, fut)
 
     if events is not None and len(events):
         fut = add_events(fut, events)
@@ -212,6 +209,11 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     origins = make_origins(last, n_folds=3, step_days=7) if args.quick else make_origins(last)
     preds = run_backtests(panel, origins)
     write_reports(preds)
+    # Upper bound: the same folds with the test week's actual weather (not knowable in advance).
+    observed = backtest([SeasonalNaive(), LGBMForecaster()], panel, origins, weather="observed")
+    summarize(observed).to_csv(
+        _metrics_dir() / "forecast_results_observed_weather.csv", index=False
+    )
 
     final = fit_final(panel)
     train_rows = panel[~in_covid_window(panel["timestamp"])]

@@ -30,10 +30,10 @@ table = did.rename(
 )
 st.dataframe(
     table[list(table.columns[table.columns.str.contains("[A-Z]", regex=True)])].round(3),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
-st.image(image("event_study_games.png"), use_container_width=True)
+st.image(image("event_study_games.png"), width="stretch")
 st.caption(
     "Difference in differences on station-hours: stations near Scotiabank Arena and Rogers "
     "Centre against stations more than 5 km away, with station and hour fixed effects. "
@@ -44,7 +44,7 @@ st.header("Snowstorms")
 snow = load("snow_effects.csv")
 for _, r in snow.iterrows():
     st.write(snow_sentence(r))
-st.image(image("snow_effects.png"), use_container_width=True)
+st.image(image("snow_effects.png"), width="stretch")
 st.caption(
     "Each snowstorm day (10 cm or more at Pearson) compared with calm days on the same weekday, "
     "month and year."

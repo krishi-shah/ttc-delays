@@ -81,3 +81,14 @@ def test_planted_effect_recovered():
     assert res.loc["BD", "ci_low"] < 50 < res.loc["BD", "ci_high"]
     assert res.loc["YU", "ci_low"] < 0 < res.loc["YU", "ci_high"]
     assert res.loc["BD", "p_value"] < 0.001
+
+
+def test_storms_sharing_weekday_month_year_share_one_matched_set():
+    # Two Wednesday storms in Jan 2024: their calm Wednesdays must not be counted twice.
+    days = pd.date_range("2024-01-01", "2024-03-31", freq="D")
+    m = matched_days(_weather(days, ["2024-01-10", "2024-01-24"]), _lines(days, lines=("YU",)))
+    assert m["date"].is_unique
+    ctrl = set(m.loc[~m["storm"], "date"])
+    assert ctrl == {pd.Timestamp(d) for d in ["2024-01-03", "2024-01-17", "2024-01-31"]}
+    assert m["match_id"].nunique() == 1
+    assert m["storm"].sum() == 2

@@ -33,14 +33,16 @@ of June. It excludes winter break (Dec 24 to Jan 6) and March break. March break
 to Friday week whose Monday falls between Mar 11 and 17, which matches Ontario's dates for
 2019 to 2026, except 2021, when it moved to April 12–16.
 
-**Weather is observed, not forecast.** Temperature and precipitation are the observed hourly
-values (ECCC Toronto City, gap-filled from nearby stations, forward-filled for up to 3 hours).
-Snow on the ground and the snowstorm flag (10 cm or more of snowfall) are daily observed
-values. A real forecast issued at T would only have a weather *forecast* for (T, T+168], which
-is less accurate further out. The reported accuracy of models that use weather is therefore an
-**upper bound** on what a deployed system would achieve. The weather-free models (seasonal
-naive, Prophet without regressors) are not affected. ECCC reports snow on the ground as missing
-in May to October, so it is set to 0 there; missing winter values stay missing.
+**Weather: only what is known in advance.** The panel stores observed weather: hourly
+temperature and precipitation (ECCC Toronto City, gap-filled from nearby stations,
+forward-filled for up to 3 hours), plus daily snow on the ground and the snowstorm flag (10 cm or
+more of snowfall). A forecast issued at T cannot know the weather in (T, T+168], so the backtest
+replaces the test week's weather with climatology (`evaluate.climatology_weather`): the mean of
+the last 4 training weeks at the same hour of the week, with the snowstorm flag set to 0. The
+live next-week forecast uses exactly the same rule. For comparison, the same folds are also run
+with the real weather (`reports/metrics/forecast_results_observed_weather.csv`); that is an upper
+bound no real forecast can reach. ECCC reports snow on the ground as missing in May to October,
+so it is set to 0 there; missing winter values stay missing.
 `extreme_cold` is `temp_c < EXTREME_COLD_C` (-20 °C).
 
 **Events are known in advance.** Leafs, Raptors and Blue Jays home schedules are published
@@ -63,12 +65,13 @@ each, every 4 weeks from 2025-11-17 to 2026-10-19.
 |---|---|---|---|
 | Seasonal naive | 3.920 | 14.853 | 0 |
 | Historical mean (line × day × hour) | 3.024 | 11.821 | +22.9% |
-| Prophet | 3.153 | 11.896 | +19.6% |
-| LightGBM (Tweedie) | 3.042 | 11.805 | +22.4% |
+| Prophet | 3.274 | 11.915 | +16.5% |
+| LightGBM (Tweedie) | 3.046 | 11.803 | +22.3% |
 
-**LightGBM beats the seasonal-naive baseline** on MAE overall (+22.4%), on every line, and in
-all 13 folds. **It does not beat the historical mean.** Its MAE is 0.6% worse and its RMSE
-0.1% better, and it wins only 6 of 13 folds against it. Prophet is behind both.
+All models see only weather knowable in advance (see above). **LightGBM beats the
+seasonal-naive baseline** on MAE overall (+22.3%), on every line, and in all 13 folds. **It does
+not beat the historical mean.** Its MAE is 0.7% worse and its RMSE 0.2% better, and it wins
+only 6 of 13 folds against it. Prophet is behind both.
 
 Why a weekly average is this hard to beat:
 
@@ -85,14 +88,49 @@ Why a weekly average is this hard to beat:
 * **"Same hour last week" is a poor baseline here.** It copies last week's random spikes
   forward, which is why every smoothed model gains 20–23% on it.
 
-**Intervals.** The q10–q90 interval covers 92.7% of actual hours, against a nominal 80%. On
+**Intervals.** The q10–q90 interval covers 92.8% of actual hours, against a nominal 80%. On
 this target the 10th percentile is 0 in every forecast hour, so the interval is really
 [0, q90]. It covers the many zero hours by construction and the upper bound sits high.
 Treat it as a "plausible upper range" rather than a calibrated 80% band.
 
-**Weather caveat.** LightGBM and Prophet use observed weather, so their backtest accuracy is an
-upper bound (see above). Since LightGBM only ties the weather-free historical mean, this
-caveat does not change the conclusion.
+**Does knowing the weather help?** Barely. With the test week's real weather, LightGBM's skill
+is +22.4% instead of +22.3% (`forecast_results_observed_weather.csv`). Weather matters on the
+few storm days, but they are too rare to move a year of hourly errors.
+
+## Major-delay risk
+
+**Question.** Delay *minutes* are dominated by the weekly rhythm, but riders and operators care
+most about disruptions. Can a model predict which hours will have a major delay, meaning at least
+`MAJOR_DELAY_MIN` = 15 delay minutes on a line in that hour?
+
+**Set-up** (`python -m src.models.risk`, part of `make train`). The same 13 folds, the same
+features and the same weather rule as the minutes forecast. Two models are compared:
+* the historical rate of major-delay hours for each line, weekday and hour;
+* a LightGBM binary classifier.
+
+**Scoring.**
+* Brier score: probability accuracy, reported as skill against the historical rate.
+* ROC AUC: ranking of risky hours above calm ones.
+* Average precision.
+* Hit rate in the 10% of hours each model rates riskiest.
+
+**Results** (`reports/metrics/risk_results.csv`, all lines; 3.8% of test hours were major):
+
+| Model | Brier skill | AUC | Hit rate, riskiest 10% | Lift |
+|---|---|---|---|---|
+| Historical weekday-and-hour rate | 0 | 0.736 | 8.9% | 2.4× |
+| LightGBM classifier | −0.4% | 0.741 | 8.7% | 2.3× |
+
+**Plain reading.** The classifier does not beat the historical rate. Its ranking is a hair
+better, its probabilities a hair worse, and the difference is within noise. Both models' top
+10% of hours have a major delay 2.3–2.4 times as often as the average hour, so the risk is real
+and concentrated (5.9% of Line 1 hours and 4.9% of Line 2 hours, against 0.5% on Line 4), but
+nothing beyond the weekday-and-hour pattern predicts it a week ahead. The top causes (disorderly patrons, people at track level, medical
+emergencies) are one-off events. The model was not tuned against these test folds after
+seeing this result, because that would overstate its accuracy. The calibration chart
+(`reports/figures/risk_calibration.png`) shows where the worse Brier score comes from: the
+classifier is overconfident in its riskiest hours, which come true less often than it predicts,
+while the historical rate stays close to the diagonal.
 
 ## Game nights
 
@@ -140,6 +178,10 @@ arenas, but the effect is small in minutes, and only Union shows it clearly.
   three has a 95% CI that excludes 0. This is roughly consistent with parallel pre-trends.
 * There is no consistent rise during the game. The largest coefficient is +0.132 at four hours
   after the start, about when crowds leave, but its CI runs from −0.041 to 0.305.
+* Coefficients are measured against a baseline made of the reference hour (−3) *and* every
+  treated station-hour in the sample more than 6 hours before or 8 hours after a game start,
+  which gets no dummy of its own. This is the standard binned set-up, but the chart's
+  "reference: −3" label understates it.
 
 **Placebo.** Every game is moved to a random non-game date with the same weekday and year,
 keeping clock times, and the model is re-fitted 200 times

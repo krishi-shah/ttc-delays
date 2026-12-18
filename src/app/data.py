@@ -97,3 +97,68 @@ def snow_sentence(row: pd.Series) -> str:
     if _ci_includes_zero(row):
         return head + " The interval includes zero, so no clear effect was found."
     return head
+
+
+def findings(k: dict) -> dict[str, str]:
+    """One plain-English sentence per headline result, built only from ``key_results.json``."""
+    f, r, g, s, a = k["forecast"], k["risk"], k["game_nights"], k["snow"], k["anomalies"]
+    lg, hm = f["lightgbm_skill_vs_naive"], f["hist_mean_skill_vs_naive"]
+    compare = "does slightly better" if hm > lg else "does about as well"
+    out = {
+        "Forecasting": (
+            f"Using only what is known a week ahead, LightGBM cuts hourly forecast error by "
+            f"{lg:.0%} compared with repeating last week. A plain weekday-and-hour average "
+            f"{compare} ({hm:.1%}), so most of what can be predicted is the weekly rhythm."
+        ),
+    }
+    auc_l, auc_h = r["auc"]["lightgbm_risk"], r["auc"]["hist_rate"]
+    thr = f"{r['threshold_min']:g}"
+    if r["brier_skill"] > 0 and auc_l > auc_h:
+        out["Major-delay risk"] = (
+            f"Of the 10% of hours the risk model flags as riskiest, "
+            f"{r['precision_top']['lightgbm_risk']:.0%} had {thr}+ minutes of delay: "
+            f"{r['lift_top']['lightgbm_risk']:.1f}x the {r['base_rate']:.1%} average, against "
+            f"{r['lift_top']['hist_rate']:.1f}x for the weekday-and-hour rate."
+        )
+    else:
+        out["Major-delay risk"] = (
+            f"A model of which hours will have {thr}+ minutes of delay does not beat the "
+            f"historical rate for each weekday and hour (AUC {auc_l:.3f} vs {auc_h:.3f}, "
+            f"probability accuracy {r['brier_skill']:+.1%}). Major delays look like one-off "
+            f"incidents that the calendar, weather and recent delays cannot foresee."
+        )
+    clear = not (g["ci_low"] <= 0 <= g["ci_high"])
+    c = g["closest"]
+    out["Game nights"] = (
+        f"{'A clear' if clear else 'No clear'} effect within {g['radius_km']:g} km of the arenas "
+        f"({g['treated_stations']} stations, placebo p = {g['placebo_p']:.3f}). Union station "
+        f"alone runs {c['pct_of_baseline']:.0%} above its usual level, larger than all "
+        f"{g['placebo_draws']} placebo draws, but that is a fraction of a minute per hour."
+        if c["placebo_p"] == 0
+        else f"{'A clear' if clear else 'No clear'} effect within {g['radius_km']:g} km of the "
+        f"arenas (placebo p = {g['placebo_p']:.3f})."
+    )
+    n_sig = s["n_significant"]
+    out["Snowstorms"] = (
+        f"Storm days add from {s['smallest']['effect']:.0f} to {s['largest']['effect']:.0f} "
+        f"delay minutes a day depending on the line, but "
+        f"{'none' if n_sig == 0 else n_sig} of these estimates "
+        f"{'is' if n_sig in (0, 1) else 'are'} statistically clear: a few storms shut lines "
+        f"down, most do little."
+    )
+    out["Unusual weeks"] = (
+        f"{a['matched']} of {a['top_checked']} biggest station spikes match documented events "
+        f"(major storms, a Scarborough RT shutdown); {a['level_shifts']} lasting level shifts "
+        f"were also found."
+    )
+    return out
+
+
+def station_title(name: str) -> str:
+    """Display form of an upper-case station name: 'MCCOWAN' -> 'McCowan'."""
+    words = []
+    for w in str(name).title().split():
+        if w.startswith("Mc") and len(w) > 2:
+            w = "Mc" + w[2:].capitalize()
+        words.append(w)
+    return " ".join(words)

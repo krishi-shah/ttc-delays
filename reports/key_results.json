@@ -7,18 +7,41 @@
     "last_date": "2026-10-31"
   },
   "forecast": {
-    "lightgbm_skill_vs_naive": 0.22414824069924955,
+    "lightgbm_skill_vs_naive": 0.22300167800283865,
     "hist_mean_skill_vs_naive": 0.2287621540492697,
     "mae": {
       "seasonal_naive": 3.9204822954822953,
       "hist_mean": 3.02362432065574,
-      "lightgbm": 3.0417130862573836
+      "lightgbm": 3.0462081650093227
     },
     "n_folds": 13,
     "folds_lightgbm_beats_naive": 13,
     "folds_lightgbm_beats_hist_mean": 6,
-    "interval_coverage": 0.9273504273504274,
-    "interval_nominal": 0.8
+    "interval_coverage": 0.9276556776556777,
+    "interval_nominal": 0.8,
+    "lightgbm_skill_observed_weather": 0.22414824069924955
+  },
+  "risk": {
+    "threshold_min": 15,
+    "base_rate": 0.037545787545787544,
+    "brier_skill": -0.0036191478215745754,
+    "auc": {
+      "hist_rate": 0.736491120857926,
+      "lightgbm_risk": 0.7412114285272253
+    },
+    "avg_precision": {
+      "hist_rate": 0.10096655374625303,
+      "lightgbm_risk": 0.10020652144206872
+    },
+    "precision_top": {
+      "hist_rate": 0.08854961832061069,
+      "lightgbm_risk": 0.08702290076335878
+    },
+    "lift_top": {
+      "hist_rate": 2.358443492831875,
+      "lightgbm_risk": 2.317780673989946
+    },
+    "n_folds": 13
   },
   "game_nights": {
     "effect": 0.01629790233502484,
@@ -89,5 +112,10 @@
       "storm_days": 31
     },
     "n_significant": 0
+  },
+  "anomalies": {
+    "top_checked": 5,
+    "matched": 4,
+    "level_shifts": 48
   }
 }

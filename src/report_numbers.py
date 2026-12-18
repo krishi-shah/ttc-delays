@@ -89,10 +89,45 @@ def _snow(metrics: Path) -> dict:
     }
 
 
-def key_results(reports: Path = config.REPORTS) -> dict:
+def _risk(metrics: Path) -> dict:
+    r = pd.read_csv(metrics / "risk_results.csv")
+    r = r[r["line"] == "ALL"].set_index("model")
+
+    def per_model(col: str) -> dict:
+        return {m: float(v) for m, v in r[col].items()}
+
+    return {
+        "threshold_min": config.MAJOR_DELAY_MIN,
+        "base_rate": float(r["base_rate"].iloc[0]),
+        "brier_skill": float(r.loc["lightgbm_risk", "brier_skill"]),
+        "auc": per_model("auc"),
+        "avg_precision": per_model("avg_precision"),
+        "precision_top": per_model("precision_top"),
+        "lift_top": per_model("lift_top"),
+        "n_folds": int(r["n_folds"].max()),
+    }
+
+
+def _anomalies(reports: Path) -> dict:
+    ctx = pd.read_csv(reports / "anomaly_context.csv")
+    shifts = pd.read_csv(reports / "metrics" / "level_shifts.csv")
+    return {
+        "top_checked": int(len(ctx)),
+        "matched": int((ctx["status"] == "Matched").sum()),
+        "level_shifts": int(len(shifts)),
+    }
+
+
+def key_results(reports: Path = config.REPORTS, headline: dict | None = None) -> dict:
+    """Headline numbers from ``reports/``. ``headline`` (the bundle's data summary) defaults to
+    ``reports/app/headline.json``."""
     reports = Path(reports)
     metrics = reports / "metrics"
-    h = json.loads((reports / "app" / "headline.json").read_text(encoding="utf-8"))
+    h = headline or json.loads((reports / "app" / "headline.json").read_text(encoding="utf-8"))
+    forecast = _forecast(metrics)
+    obs = pd.read_csv(metrics / "forecast_results_observed_weather.csv")
+    obs = obs[(obs["line"] == "ALL") & (obs["model"] == "lightgbm")]
+    forecast["lightgbm_skill_observed_weather"] = float(obs["mae_skill_vs_naive"].iloc[0])
     return {
         "data": {
             "incidents": int(h["total_incidents"]),
@@ -101,9 +136,11 @@ def key_results(reports: Path = config.REPORTS) -> dict:
             "first_year": int(h["first_date"][:4]),
             "last_date": h["last_date"],
         },
-        "forecast": _forecast(metrics),
+        "forecast": forecast,
+        "risk": _risk(metrics),
         "game_nights": _games(metrics),
         "snow": _snow(metrics),
+        "anomalies": _anomalies(reports),
     }
 
 

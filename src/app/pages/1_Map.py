@@ -51,5 +51,5 @@ else:
         st_tot.sort_values("minutes", ascending=False)[["station", "minutes", "incidents"]]
         .head(15)
         .reset_index(drop=True),
-        use_container_width=True,
+        width="stretch",
     )

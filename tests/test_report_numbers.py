@@ -3,6 +3,7 @@ import json
 import pandas as pd
 import pytest
 
+import config
 from src.report_numbers import key_results
 
 
@@ -77,7 +78,72 @@ def reports(tmp_path):
             "n_storm_days": [31, 31],
         }
     ).to_csv(m / "snow_effects.csv", index=False)
+    pd.DataFrame(
+        {
+            "model": ["seasonal_naive", "lightgbm"],
+            "line": ["ALL", "ALL"],
+            "mae": [4.0, 2.8],
+            "rmse": [1.0, 1.0],
+            "mae_skill_vs_naive": [0.0, 0.3],
+            "n_folds": [2, 2],
+        }
+    ).to_csv(m / "forecast_results_observed_weather.csv", index=False)
+    pd.DataFrame(
+        {
+            "model": ["hist_rate", "lightgbm_risk"],
+            "line": ["ALL", "ALL"],
+            "base_rate": [0.05, 0.05],
+            "brier": [0.04, 0.036],
+            "brier_skill": [0.0, 0.1],
+            "auc": [0.70, 0.75],
+            "avg_precision": [0.12, 0.15],
+            "precision_top": [0.15, 0.2],
+            "lift_top": [3.0, 4.0],
+            "n_folds": [2, 2],
+        }
+    ).to_csv(m / "risk_results.csv", index=False)
+    pd.DataFrame(
+        {
+            "station": ["A", "B", "C"],
+            "week_start": ["2020-01-06"] * 3,
+            "what_happened": ["x"] * 3,
+            "status": ["Matched", "Matched", "Not confirmed"],
+            "source": ["u", "u", ""],
+        }
+    ).to_csv(tmp_path / "anomaly_context.csv", index=False)
+    pd.DataFrame(
+        {
+            "station": ["A", "B"],
+            "change_week": ["2021-01-04", "2022-01-03"],
+            "mean_before": [1, 2],
+            "mean_after": [3, 4],
+        }
+    ).to_csv(m / "level_shifts.csv", index=False)
     return tmp_path
+
+
+def test_key_results_extra_sections(reports):
+    k = key_results(reports)
+    assert k["forecast"]["lightgbm_skill_observed_weather"] == pytest.approx(0.3)
+    r = k["risk"]
+    assert r["threshold_min"] == config.MAJOR_DELAY_MIN
+    assert r["base_rate"] == pytest.approx(0.05)
+    assert r["brier_skill"] == pytest.approx(0.1)
+    assert r["auc"] == {"hist_rate": 0.70, "lightgbm_risk": 0.75}
+    assert r["precision_top"] == {"hist_rate": 0.15, "lightgbm_risk": 0.2}
+    assert r["lift_top"] == {"hist_rate": 3.0, "lightgbm_risk": 4.0}
+    assert k["anomalies"] == {"top_checked": 3, "matched": 2, "level_shifts": 2}
+
+
+def test_key_results_headline_override(reports):
+    h = {
+        "total_incidents": 7,
+        "total_minutes": 9,
+        "years_covered": 1,
+        "first_date": "2025-01-06",
+        "last_date": "2025-03-02",
+    }
+    assert key_results(reports, headline=h)["data"]["incidents"] == 7
 
 
 def test_key_results_from_fixture_reports(reports):

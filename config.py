@@ -119,6 +119,8 @@ IGNORED_COLUMNS: frozenset[str] = frozenset({"_id", "incident id"})
 # --- Weather ------------------------------------------------------------------
 SNOWSTORM_CM = 10.0
 EXTREME_COLD_C = -20.0
+# A line-hour with this many delay minutes is a "major delay" (~5% of YU/BD hours since 2022).
+MAJOR_DELAY_MIN = 15
 # ECCC OGC API (the bulk CSV URL now redirects to a search page; see docs/DATA_SOURCES.md).
 WEATHER_API = "https://api.weather.gc.ca/collections"
 # ECCC station id -> climate identifier (verified in the climate-stations collection, 2026-12-18).

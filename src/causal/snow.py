@@ -18,8 +18,9 @@ CALM_MAX_CM = 1.0
 
 def matched_days(weather_daily: pd.DataFrame, lines_daily: pd.DataFrame) -> pd.DataFrame:
     """Rows [date, line, minutes, storm, match_id]: each storm day plus its controls (non-storm,
-    same weekday/month/year, total_snow_cm < 1, not the day after a storm). Storm days without
-    controls are dropped; their count is in ``.attrs["dropped_storms"]``."""
+    same weekday/month/year, total_snow_cm < 1, not the day after a storm). Storms sharing a
+    weekday, month and year share one matched set. Storm days without controls are dropped;
+    their count is in ``.attrs["dropped_storms"]``."""
     w = weather_daily[["date", "total_snow_cm", "snowstorm_day"]].copy()
     w["date"] = pd.to_datetime(w["date"]).dt.normalize()
     w = w.drop_duplicates("date").set_index("date").sort_index()
@@ -36,20 +37,28 @@ def matched_days(weather_daily: pd.DataFrame, lines_daily: pd.DataFrame) -> pd.D
     key = lambda idx: list(zip(idx.year, idx.month, idx.day_of_week, strict=True))  # noqa: E731
     calm_by_key = pd.Series(calm, index=pd.MultiIndex.from_tuples(key(calm))) if len(calm) else None
 
+    # Storms on the same weekday in the same month and year form one matched set, so a calm
+    # day is never a control twice (which would understate the clustered standard errors).
+    groups: dict[tuple, list[pd.Timestamp]] = {}
+    for storm in (s for s in storms if s in have_data):
+        groups.setdefault((storm.year, storm.month, storm.day_of_week), []).append(storm)
     pairs, dropped = [], 0
-    for i, storm in enumerate(s for s in storms if s in have_data):
-        k = (storm.year, storm.month, storm.day_of_week)
+    for i, (k, group) in enumerate(groups.items()):
         ctrl = (
             calm_by_key.loc[[k]].tolist()
             if calm_by_key is not None and k in calm_by_key.index
             else []
         )
         if not ctrl:
-            dropped += 1
+            dropped += len(group)
             continue
         pairs.append(
             pd.DataFrame(
-                {"date": [storm, *ctrl], "storm": [True] + [False] * len(ctrl), "match_id": i}
+                {
+                    "date": [*group, *ctrl],
+                    "storm": [True] * len(group) + [False] * len(ctrl),
+                    "match_id": i,
+                }
             )
         )
     dropped += sum(1 for s in storms if s not in have_data)
