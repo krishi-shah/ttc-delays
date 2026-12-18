@@ -1,0 +1,42 @@
+league,team,season,home_games,kept,dropped_other_venue,other_venues,final,scheduled,imputed_start
+NHL,Maple Leafs,2013-14,41,41,0,,41,0,0
+NBA,Raptors,2013-14,45,45,0,,45,0,0
+NHL,Maple Leafs,2014-15,41,41,0,,41,0,0
+NBA,Raptors,2014-15,43,43,0,,43,0,0
+NHL,Maple Leafs,2015-16,41,41,0,,41,0,0
+NBA,Raptors,2015-16,52,52,0,,52,0,0
+NHL,Maple Leafs,2016-17,44,43,1,Exhibition Stadium,44,0,0
+NBA,Raptors,2016-17,46,46,0,,46,0,0
+NHL,Maple Leafs,2017-18,44,44,0,,44,0,0
+NBA,Raptors,2017-18,46,46,0,,46,0,0
+NHL,Maple Leafs,2018-19,44,44,0,,44,0,0
+NBA,Raptors,2018-19,54,54,0,,54,0,0
+NHL,Maple Leafs,2019-20,37,37,0,,37,0,0
+NBA,Raptors,2019-20,42,32,10,AdventHealth Arena; HP Field House; VISA Athletic Center,42,0,0
+NHL,Maple Leafs,2020-21,32,32,0,,32,0,0
+NBA,Raptors,2020-21,36,0,36,Amalie Arena,36,0,0
+NHL,Maple Leafs,2021-22,45,45,0,,45,0,0
+NBA,Raptors,2021-22,44,44,0,,44,0,0
+NHL,Maple Leafs,2022-23,47,47,0,,47,0,0
+NBA,Raptors,2022-23,42,42,0,,42,0,0
+NHL,Maple Leafs,2023-24,44,44,0,,44,0,0
+NBA,Raptors,2023-24,41,41,0,,41,0,0
+NHL,Maple Leafs,2024-25,48,48,0,,48,0,0
+NBA,Raptors,2024-25,41,41,0,,41,0,0
+NHL,Maple Leafs,2025-26,41,41,0,,41,0,0
+NBA,Raptors,2025-26,44,44,0,,44,0,0
+NHL,Maple Leafs,2026-27,42,42,0,,20,22,0
+NBA,Raptors,2026-27,41,41,0,,13,28,0
+MLB,Blue Jays,2014,81,81,0,,81,0,0
+MLB,Blue Jays,2015,87,87,0,,87,0,0
+MLB,Blue Jays,2016,86,86,0,,86,0,0
+MLB,Blue Jays,2017,81,81,0,,81,0,0
+MLB,Blue Jays,2018,81,81,0,,81,0,0
+MLB,Blue Jays,2019,81,81,0,,81,0,0
+MLB,Blue Jays,2020,31,0,31,Citizens Bank Park; Fenway Park; Nationals Park; Sahlen Field,31,0,0
+MLB,Blue Jays,2021,81,36,45,Angel Stadium; Sahlen Field; TD Ballpark,81,0,0
+MLB,Blue Jays,2022,83,83,0,,83,0,0
+MLB,Blue Jays,2023,81,81,0,,81,0,0
+MLB,Blue Jays,2024,81,81,0,,81,0,0
+MLB,Blue Jays,2025,91,91,0,,91,0,0
+MLB,Blue Jays,2026,81,81,0,,81,0,0

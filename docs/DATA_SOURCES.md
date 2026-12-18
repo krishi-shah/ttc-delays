@@ -194,6 +194,32 @@ Stations (from the `climate-stations` collection; all have hourly and daily data
 * Raw API records are cached per station-year in `data/raw/weather/`. A year saved before it ended is
   re-downloaded once it is over a day old, so the current year never stays partial.
 
-## Not yet verified
+## Sports schedules (checked 2026-12-18)
 
-Sports schedules (NHL, NBA, MLB) are checked in Task 7 and recorded here.
+| team | source | notes |
+|---|---|---|
+| Maple Leafs (NHL) | `https://api-web.nhle.com/v1/club-schedule-season/TOR/<season>` | `gameType` 2 = regular, 3 = playoffs; preseason (1) dropped; `gameScheduleState != OK` dropped |
+| Raptors (NBA) | `nba_api` `ScheduleLeagueV2(season="2024-25")` | `gameId` prefix 002 = regular, 004 = playoffs, 005 = play-in; 001 preseason dropped |
+| Blue Jays (MLB) | `MLB-StatsAPI` `statsapi.schedule(team=141, ...)` | `game_type` R = regular, F/D/L/W = postseason; spring training and exhibitions dropped; postponed, cancelled and suspended dropped |
+
+All three sources give exact UTC start times for every season since 2013-14, so no start time is imputed
+(`start_time_imputed` stays available for future gaps). The end time is start + 3 h (`config.EVENT_DEFAULT_HOURS`),
+since no source gives one. Raw responses are cached in `data/raw/events/`; ongoing seasons refresh daily.
+
+**Filtering by venue, not by home team** (`reports/metrics/events_summary.csv`). "Home" games played elsewhere
+are dropped because they bring no crowd to the arenas:
+
+* Raptors 2019-20: 10 games in the Orlando bubble. Raptors 2020-21: all 36 home games in Tampa (Amalie Arena).
+* Blue Jays 2020: 31 home games in Buffalo (Sahlen Field) and other parks. Blue Jays 2021: 45 home games in
+  Dunedin and Buffalo before returning to Rogers Centre on 2021-07-30.
+* Maple Leafs 2016-17: the outdoor Centennial Classic at Exhibition Stadium.
+* "Air Canada Centre" (the arena's name until July 2018) maps to Scotiabank Arena.
+
+NBA `postponedStatus` is not a postponement flag: it is `A` for every game in some seasons (2013-14 to 2017-18,
+2021-22, 2023-24) and `N` in the others. A game counts as postponed only if it is `P`/`Y` or its status text says
+PPD, Postponed or Cancelled.
+
+Result: 2,075 home games at the two venues from 2014-01-04 to 2027-04-07: Blue Jays 950, Maple Leafs 567,
+Raptors 558. Of these, 50 are future games with `status = scheduled` (a schedule is known in advance, so
+forecasts may use it; the causal analysis uses only `final` games). Games in 2020-21 (Leafs, the remaining
+Raptors bubble season) were played without fans; the COVID-period decision is made in Phase 2.

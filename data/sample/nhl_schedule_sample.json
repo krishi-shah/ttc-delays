@@ -1,0 +1,215 @@
+{
+ "games": [
+  {
+   "id": 2024010010,
+   "season": 20242025,
+   "gameType": 1,
+   "gameDate": "2024-09-22",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-09-22T23:00:00Z",
+   "gameState": "FINAL",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "OTT",
+    "id": 9
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024020026,
+   "season": 20242025,
+   "gameType": 2,
+   "gameDate": "2024-10-12",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-10-12T23:00:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "PIT",
+    "id": 5
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024020058,
+   "season": 20242025,
+   "gameType": 2,
+   "gameDate": "2024-10-16",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-10-16T23:30:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "LAK",
+    "id": 26
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024020079,
+   "season": 20242025,
+   "gameType": 2,
+   "gameDate": "2024-10-19",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-10-19T23:00:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "NYR",
+    "id": 3
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024020091,
+   "season": 20242025,
+   "gameType": 2,
+   "gameDate": "2024-10-21",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-10-21T23:30:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "TBL",
+    "id": 14
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024030111,
+   "season": 20242025,
+   "gameType": 3,
+   "gameDate": "2025-04-20",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2025-04-20T23:00:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "OTT",
+    "id": 9
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024030112,
+   "season": 20242025,
+   "gameType": 3,
+   "gameDate": "2025-04-22",
+   "venue": {
+    "default": "Scotiabank Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2025-04-22T23:30:00Z",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "OTT",
+    "id": 9
+   },
+   "homeTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   }
+  },
+  {
+   "id": 2024010024,
+   "season": 20242025,
+   "gameType": 1,
+   "gameDate": "2024-09-24",
+   "venue": {
+    "default": "Canadian Tire Centre",
+    "fr": "Centre Canadian Tire"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-09-24T23:00:00Z",
+   "gameState": "FINAL",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   },
+   "homeTeam": {
+    "abbrev": "OTT",
+    "id": 9
+   }
+  },
+  {
+   "id": 2024010055,
+   "season": 20242025,
+   "gameType": 1,
+   "gameDate": "2024-09-28",
+   "venue": {
+    "default": "Centre Bell"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-09-28T23:00:00Z",
+   "gameState": "FINAL",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   },
+   "homeTeam": {
+    "abbrev": "MTL",
+    "id": 8
+   }
+  },
+  {
+   "id": 2024010086,
+   "season": 20242025,
+   "gameType": 1,
+   "gameDate": "2024-10-03",
+   "venue": {
+    "default": "Little Caesars Arena"
+   },
+   "neutralSite": false,
+   "startTimeUTC": "2024-10-03T23:00:00Z",
+   "gameState": "FINAL",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "abbrev": "TOR",
+    "id": 10
+   },
+   "homeTeam": {
+    "abbrev": "DET",
+    "id": 17
+   }
+  }
+ ]
+}

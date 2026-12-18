@@ -1,0 +1,183 @@
+{
+ "leagueSchedule": {
+  "seasonYear": "mixed",
+  "gameDates": [
+   {
+    "gameDate": "sample",
+    "games": [
+     {
+      "gameId": "0012000040",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2020-12-19T00:00:00Z",
+      "gameDateTimeEst": "2020-12-18T19:00:00Z",
+      "arenaName": "Amalie Arena",
+      "arenaCity": "Tampa",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612748,
+       "teamTricode": "MIA"
+      }
+     },
+     {
+      "gameId": "0022000014",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2020-12-24T00:30:00Z",
+      "gameDateTimeEst": "2020-12-23T19:30:00Z",
+      "arenaName": "Amalie Arena",
+      "arenaCity": "Tampa",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612740,
+       "teamTricode": "NOP"
+      }
+     },
+     {
+      "gameId": "0022400067",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-23T23:30:00Z",
+      "gameDateTimeEst": "2024-10-23T19:30:00Z",
+      "arenaName": "Scotiabank Arena",
+      "arenaCity": "Toronto",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612739,
+       "teamTricode": "CLE"
+      }
+     },
+     {
+      "gameId": "0022400078",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-25T23:00:00Z",
+      "gameDateTimeEst": "2024-10-25T19:00:00Z",
+      "arenaName": "Scotiabank Arena",
+      "arenaCity": "Toronto",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612755,
+       "teamTricode": "PHI"
+      }
+     },
+     {
+      "gameId": "0022400107",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-28T23:30:00Z",
+      "gameDateTimeEst": "2024-10-28T19:30:00Z",
+      "arenaName": "Scotiabank Arena",
+      "arenaCity": "Toronto",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612743,
+       "teamTricode": "DEN"
+      }
+     },
+     {
+      "gameId": "0022400137",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-11-01T23:30:00Z",
+      "gameDateTimeEst": "2024-11-01T19:30:00Z",
+      "arenaName": "Scotiabank Arena",
+      "arenaCity": "Toronto",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612747,
+       "teamTricode": "LAL"
+      }
+     },
+     {
+      "gameId": "0012400007",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-06T23:30:00Z",
+      "gameDateTimeEst": "2024-10-06T19:30:00Z",
+      "arenaName": "Bell Centre",
+      "arenaCity": "Montreal",
+      "postponedStatus": "N",
+      "isNeutral": true,
+      "gameLabel": "Preseason",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612764,
+       "teamTricode": "WAS"
+      }
+     },
+     {
+      "gameId": "0012400050",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-15T23:00:00Z",
+      "gameDateTimeEst": "2024-10-15T19:00:00Z",
+      "arenaName": "Scotiabank Arena",
+      "arenaCity": "Toronto",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "Preseason",
+      "homeTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      },
+      "awayTeam": {
+       "teamId": 1610612738,
+       "teamTricode": "BOS"
+      }
+     },
+     {
+      "gameId": "0012400031",
+      "gameStatus": 3,
+      "gameDateTimeUTC": "2024-10-11T23:00:00Z",
+      "gameDateTimeEst": "2024-10-11T19:00:00Z",
+      "arenaName": "Capital One Arena",
+      "arenaCity": "Washington",
+      "postponedStatus": "N",
+      "isNeutral": false,
+      "gameLabel": "Preseason",
+      "homeTeam": {
+       "teamId": 1610612764,
+       "teamTricode": "WAS"
+      },
+      "awayTeam": {
+       "teamId": 1610612761,
+       "teamTricode": "TOR"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
