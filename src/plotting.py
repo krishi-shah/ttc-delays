@@ -210,3 +210,51 @@ def fig_line_history(monthly_by_line: pd.DataFrame, lines: list[str]) -> plt.Fig
     fig.suptitle("Monthly delay minutes by line", x=0.01, ha="left", fontweight="bold", color=INK)
     fig.tight_layout()
     return fig
+
+
+# Colour follows the model in every forecasting chart.
+MODEL_COLORS = {"hist_mean": SLOTS[1], "prophet": SLOTS[2], "lightgbm": SLOTS[0]}
+MODEL_LABELS = {
+    "seasonal_naive": "Seasonal naive",
+    "hist_mean": "Historical mean",
+    "prophet": "Prophet",
+    "lightgbm": "LightGBM",
+}
+
+
+def fig_skill(results: pd.DataFrame, lines: list[str]) -> plt.Figure:
+    """Grouped bars: MAE skill vs seasonal naive per line (and ALL) for each non-naive model."""
+    models = [m for m in MODEL_COLORS if m in set(results["model"])]
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    width = 0.8 / len(models)
+    x = np.arange(len(lines))
+    for i, m in enumerate(models):
+        r = results[results["model"] == m].set_index("line").loc[lines, "mae_skill_vs_naive"]
+        bars = ax.bar(
+            x + (i - (len(models) - 1) / 2) * width,
+            r,
+            width * 0.92,
+            color=MODEL_COLORS[m],
+            edgecolor=SURFACE,
+            label=MODEL_LABELS[m],
+        )
+        for b, v in zip(bars, r, strict=True):
+            ax.text(
+                b.get_x() + b.get_width() / 2,
+                v,
+                f"{v:.0%}",
+                ha="center",
+                va="bottom" if v >= 0 else "top",
+                fontsize=7,
+                color=INK_MUTED,
+            )
+    ax.axhline(0, color=BASELINE, linewidth=1)
+    top = results.loc[results["model"].isin(models), "mae_skill_vs_naive"].max()
+    ax.set_ylim(top=max(top, 0) * 1.25 + 0.01)  # headroom so the legend clears the labels
+    ax.set_xticks(x, lines)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.set_ylabel("MAE reduction vs seasonal naive")
+    n = int(results["n_folds"].max())
+    ax.set_title(f"Forecast skill by line ({n}-fold backtest; higher is better)")
+    ax.legend(loc="upper left", ncols=len(models), fontsize=8)
+    return fig

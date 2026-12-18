@@ -12,6 +12,7 @@ FILES = [
     "weather_daily_sample.parquet",
     "events_sample.parquet",
     "stations_sample.parquet",
+    "panel_sample.parquet",
 ]
 
 
@@ -48,3 +49,13 @@ def test_stations_sample_covers_delay_stations():
     s = pd.read_parquet(config.DATA_SAMPLE / "stations_sample.parquet")
     assert set(d["station"].dropna()) <= set(s["station"])
     assert {"dist_nearest_venue_km", "lat", "lon"} <= set(s.columns)
+
+
+def test_panel_sample_is_complete_grid_with_features():
+    from src.features.build import FEATURES
+
+    p = pd.read_parquet(config.DATA_SAMPLE / "panel_sample.parquet")
+    assert set(FEATURES) <= set(p.columns)
+    assert p["timestamp"].min() == WINDOW[0] and p["timestamp"].max() < WINDOW[1]
+    assert len(p) == len(config.FORECAST_LINES) * 8 * 7 * 24
+    assert p["lag_168"].notna().all()  # lags computed on full history, not on the slice

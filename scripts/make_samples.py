@@ -6,6 +6,8 @@ Run after ``make data``: ``uv run python scripts/make_samples.py``
   stratified across years, seed 42. Used by cleaning tests.
 * ``*_sample.parquet``: processed delays, weather (hourly and daily), events and stations for the
   same 8 weeks of 2025 (2025-01-06 to 2025-03-02, which includes four snowstorm days).
+* ``panel_sample.parquet``: the feature panel for those 8 weeks (lags computed on full history);
+  ``python -m src.models.train --quick --panel data/sample/panel_sample.parquet`` runs on it.
 """
 
 from __future__ import annotations
@@ -77,6 +79,10 @@ def main() -> None:
     events = pd.read_parquet(proc / "events.parquet")
     events = events[(events["event_start"] >= WINDOW_START) & (events["event_start"] < WINDOW_END)]
     events.to_parquet(out / "events_sample.parquet", index=False)
+
+    panel = pd.read_parquet(proc / "panel_line_hour.parquet")
+    panel = panel[(panel["timestamp"] >= WINDOW_START) & (panel["timestamp"] < WINDOW_END)]
+    panel.to_parquet(out / "panel_sample.parquet", index=False)
 
     pd.read_parquet(proc / "stations.parquet").to_parquet(
         out / "stations_sample.parquet", index=False

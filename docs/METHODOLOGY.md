@@ -52,3 +52,44 @@ the same day. `hours_since_event_end` is the time since the last game ended, if 
 
 **COVID.** The panel keeps 2020–2021. Forecast training excludes `COVID_EXCLUDE`
 (2020-03-15 to 2021-12-31); see `reports/metrics/eda_summary.json` for why.
+
+## Forecasting results and what they mean
+
+Source: `reports/metrics/forecast_results.csv`, `interval_coverage.csv` and
+`shap_importance.csv`, written by `make train`. There are 13 rolling-origin folds, one week
+each, every 4 weeks from 2025-11-17 to 2026-10-19.
+
+| Model | MAE, all lines | RMSE, all lines | MAE skill vs seasonal naive |
+|---|---|---|---|
+| Seasonal naive | 3.920 | 14.853 | 0 |
+| Historical mean (line × day × hour) | 3.024 | 11.821 | +22.9% |
+| Prophet | 3.153 | 11.896 | +19.6% |
+| LightGBM (Tweedie) | 3.042 | 11.805 | +22.4% |
+
+**LightGBM beats the seasonal-naive baseline** on MAE overall (+22.4%), on every line, and in
+all 13 folds. **It does not beat the historical mean.** Its MAE is 0.6% worse and its RMSE
+0.1% better, and it wins only 6 of 13 folds against it. Prophet is behind both.
+
+Why a weekly average is this hard to beat:
+
+* **The target is mostly zeros with rare large spikes.** 73.5% of test line-hours have no
+  delay minutes. The large values come from one-off incidents (medical emergencies, people on
+  the track, fires) that are close to unpredictable a week ahead. The best a forecaster can do
+  is learn the *expected* level for each line, day and hour, and the historical mean already
+  estimates exactly that.
+* **The features that would add information are weak at this horizon.** The SHAP ranking is
+  line, hour, the 28-day rolling mean, and day of week, the same structure the historical mean
+  encodes. Weather has an effect, but snowstorm days are rare (32 in 2014–2026). Game hours
+  only apply to YU, and the raw EDA difference on game nights was small
+  (`reports/metrics/eda_summary.json`); Phase 5 estimates it causally.
+* **"Same hour last week" is a poor baseline here.** It copies last week's random spikes
+  forward, which is why every smoothed model gains 20–23% on it.
+
+**Intervals.** The q10–q90 interval covers 92.7% of actual hours, against a nominal 80%. On
+this target the 10th percentile is 0 in every forecast hour, so the interval is really
+[0, q90]. It covers the many zero hours by construction and the upper bound sits high.
+Treat it as a "plausible upper range" rather than a calibrated 80% band.
+
+**Weather caveat.** LightGBM and Prophet use observed weather, so their backtest accuracy is an
+upper bound (see above). Since LightGBM only ties the weather-free historical mean, this
+caveat does not change the conclusion.
