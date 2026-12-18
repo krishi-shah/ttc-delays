@@ -259,3 +259,14 @@ def test_drops_logged():
     assert log["exact_duplicates"] == 2 and log["missing_timestamp"] == 1
     assert log["rows_in"] == 6 and log["rows_out"] == 3 == len(df)
     assert log["rows_in"] - log["exact_duplicates"] - log["missing_timestamp"] == log["rows_out"]
+
+
+def test_clean_real_raw_sample(sample_dir):
+    """Characterisation on 2,000 real raw rows spanning 2014 to 2026 (committed sample)."""
+    raw = pd.read_csv(sample_dir / "subway_delays_sample.csv", dtype=str)
+    codes = pd.DataFrame({"code": pd.Series(dtype=str), "cause_desc": pd.Series(dtype=str)})
+    df, log = clean_mode("subway", raw, codes)
+    assert log["rows_in"] == 2000 and log["missing_timestamp"] == 0
+    assert log["bad_min_delay"] == 0
+    assert df["timestamp"].dt.year.nunique() >= 12
+    assert set(df["line"]) <= {"YU", "BD", "SHP", "SRT", "MULTI", "OTHER"}
