@@ -245,6 +245,12 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     main_p = float(table.loc[table["label"] == main_res.label, "placebo_p"].iloc[0])
     fig = _placebo_figure(main_draws, main_res.effect, main_p)
     fig.savefig(figures / "placebo_hist.png")
+
+    from src.causal.event_study import event_study, plot_event_study
+
+    es = event_study(panel, stations, events, config.TREAT_RADIUS_KM)
+    es.to_csv(metrics / "event_study_games.csv", index=False)
+    plot_event_study(es)
     log.info("DiD results:\n%s", table.round(4).to_string(index=False))
     return table
 
