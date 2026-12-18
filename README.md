@@ -8,6 +8,7 @@
   <a href="https://github.com/krishi-shah/ttc-delays/actions/workflows/refresh.yml"><img alt="Monthly refresh" src="https://github.com/krishi-shah/ttc-delays/actions/workflows/refresh.yml/badge.svg"></a>
   <img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776ab?logo=python&logoColor=white">
   <img alt="uv" src="https://img.shields.io/badge/managed%20with-uv-de5fe9">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
 # TTC subway delays: forecasting, causal effects and anomalies
@@ -178,3 +179,11 @@ tests/         pytest suite
   the problem started.
 - **Next steps:** add streetcar and bus routes (the data is public) and planned weekend
   closures as a forecasting feature.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The data keeps its own terms: the TTC
+delay logs and GTFS are published under the
+[Open Government Licence – Toronto](https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/),
+and the weather data under Environment and Climate Change Canada's Data Servers End-use
+Licence.
