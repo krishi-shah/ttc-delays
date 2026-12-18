@@ -111,6 +111,14 @@ def reports(tmp_path):
             "source": ["u", "u", ""],
         }
     ).to_csv(tmp_path / "anomaly_context.csv", index=False)
+    # current top spikes: D is new and has not been checked yet
+    pd.DataFrame(
+        {
+            "station": ["A", "D", "B", "C"],
+            "week_start": ["2020-01-06"] * 4,
+            "minutes": [900, 800, 700, 600],
+        }
+    ).to_csv(m / "anomalies.csv", index=False)
     pd.DataFrame(
         {
             "station": ["A", "B"],
@@ -132,7 +140,7 @@ def test_key_results_extra_sections(reports):
     assert r["auc"] == {"hist_rate": 0.70, "lightgbm_risk": 0.75}
     assert r["precision_top"] == {"hist_rate": 0.15, "lightgbm_risk": 0.2}
     assert r["lift_top"] == {"hist_rate": 3.0, "lightgbm_risk": 4.0}
-    assert k["anomalies"] == {"top_checked": 3, "matched": 2, "level_shifts": 2}
+    assert k["anomalies"] == {"top_n": 4, "checked": 3, "matched": 2, "level_shifts": 2}
 
 
 def test_key_results_headline_override(reports):

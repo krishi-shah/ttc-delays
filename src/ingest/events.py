@@ -199,13 +199,20 @@ def _cached_json(
 ) -> object:
     """Return cached JSON unless it is missing, or was saved before the season was complete
     (``complete_after``) and is over a day old. A file saved mid-season is therefore refreshed
-    once more after the season ends, so late games and playoffs are never frozen as scheduled."""
+    once more after the season ends, so late games and playoffs are never frozen as scheduled.
+    If a refresh fails and a cached copy exists, the cached copy is used (with a warning)."""
     if dest.exists():
         now = now or dt.datetime.now()
         saved = dt.datetime.fromtimestamp(dest.stat().st_mtime)
         if saved >= complete_after or now - saved < dt.timedelta(days=1):
             return json.loads(dest.read_text(encoding="utf-8"))
-    payload = fetch()
+    try:
+        payload = fetch()
+    except Exception as exc:  # network / API errors: fall back to the last good copy
+        if not dest.exists():
+            raise
+        log.warning("refresh of %s failed (%s); using cached copy", dest.name, exc)
+        return json.loads(dest.read_text(encoding="utf-8"))
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")
     part.write_text(json.dumps(payload, default=str), encoding="utf-8")

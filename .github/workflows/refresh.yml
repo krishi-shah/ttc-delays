@@ -1,0 +1,49 @@
+name: monthly refresh
+
+# The TTC publishes each month's delay log early in the following month. This job downloads the
+# new data, reruns every model and report, regenerates the README's Key results and the
+# dashboard bundle, runs the tests, and commits the outputs if the data now reaches a later date.
+# Streamlit Cloud redeploys from the new commit.
+
+on:
+  schedule:
+    - cron: "0 9 12 * *" # 09:00 UTC on the 12th of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --frozen
+      - name: Record the current data end date
+        id: before
+        run: echo "last_date=$(jq -r .last_date reports/app/headline.json)" >> "$GITHUB_OUTPUT"
+      - name: Download data, retrain, rebuild reports, README and notebooks
+        run: make refresh
+      - name: Tests
+        run: uv run pytest -m "not network"
+      - name: Commit if the data moved forward
+        env:
+          BEFORE: ${{ steps.before.outputs.last_date }}
+        run: |
+          after=$(jq -r .last_date reports/app/headline.json)
+          echo "data end date: $BEFORE -> $after"
+          if [ "$after" = "$BEFORE" ]; then
+            echo "no new data; nothing to commit"
+            exit 0
+          fi
+          git config user.name "Krishi Shah"
+          git config user.email "137468469+krishi-shah@users.noreply.github.com"
+          git add README.md reports notebooks
+          git commit -m "data: monthly refresh through $after"
+          git push

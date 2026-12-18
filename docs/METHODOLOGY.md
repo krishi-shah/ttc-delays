@@ -1,5 +1,10 @@
 # Methodology
 
+The numbers quoted in this document come from the run of 2026-12-18 (delay data through
+2026-10-31). The monthly refresh (`make refresh`, run by `.github/workflows/refresh.yml`) updates
+the README's Key results, the notebooks and the dashboard, but not the prose here, so later
+results may differ slightly.
+
 ## Forecast features and leakage
 
 The forecasting table is `data/processed/panel_line_hour.parquet`, built by

@@ -148,7 +148,7 @@ KEY = {
         "largest": {"line": "YU", "effect": 97.6},
         "smallest": {"line": "SHP", "effect": 3.3},
     },
-    "anomalies": {"top_checked": 5, "matched": 4, "level_shifts": 48},
+    "anomalies": {"top_n": 5, "checked": 5, "matched": 4, "level_shifts": 48},
 }
 
 
@@ -166,7 +166,7 @@ def test_findings_are_built_from_key_results():
     assert "21%" in f["Forecasting"] and "22.9%" in f["Forecasting"]
     assert "4.2" in f["Major-delay risk"] and "15" in f["Major-delay risk"]
     assert "no clear" in f["Game nights"].lower()
-    assert "4 of 5" in f["Unusual weeks"]
+    assert "4 of the 5" in f["Unusual weeks"]
     assert "98" in f["Snowstorms"] and "none" in f["Snowstorms"].lower()
 
 
@@ -185,3 +185,19 @@ def test_station_title_case():
     assert station_title("MCCOWAN") == "McCowan"
     assert station_title("SHEPPARD WEST") == "Sheppard West"
     assert station_title("ST GEORGE") == "St George"
+
+
+def test_load_sees_refreshed_file(tmp_path, monkeypatch):
+    """A monthly refresh rewrites the bundle in a running app; cached reads must notice."""
+    import os
+
+    monkeypatch.setenv("TTC_APP_DATA", str(tmp_path))
+    f = tmp_path / "headline.json"
+    f.write_text('{"last_date": "2026-11-30"}', encoding="utf-8")
+    from src.app import data
+
+    assert data.load("headline.json")["last_date"] == "2026-11-30"
+    f.write_text('{"last_date": "2026-12-31"}', encoding="utf-8")
+    st = f.stat()
+    os.utime(f, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
+    assert data.load("headline.json")["last_date"] == "2026-12-31"

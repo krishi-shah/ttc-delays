@@ -31,8 +31,9 @@ def app_dir() -> Path:
     return Path(env) if env else config.APP_DATA
 
 
-@st.cache_data(show_spinner=False)
-def _read(path: str) -> pd.DataFrame | dict:
+@st.cache_data(show_spinner=False, max_entries=64)
+def _read(path: str, mtime_ns: int) -> pd.DataFrame | dict:
+    """``mtime_ns`` is part of the cache key, so a refreshed bundle is read again."""
     p = Path(path)
     if p.suffix == ".parquet":
         return pd.read_parquet(p)
@@ -43,7 +44,8 @@ def _read(path: str) -> pd.DataFrame | dict:
 
 def load(name: str):
     """A bundle file by name: DataFrame for parquet/csv, dict for json."""
-    return _read(str(app_dir() / name))
+    path = app_dir() / name
+    return _read(str(path), path.stat().st_mtime_ns)
 
 
 def image(name: str) -> str:
@@ -146,10 +148,12 @@ def findings(k: dict) -> dict[str, str]:
         f"{'is' if n_sig in (0, 1) else 'are'} statistically clear: a few storms shut lines "
         f"down, most do little."
     )
+    unchecked = a["top_n"] - a["checked"]
     out["Unusual weeks"] = (
-        f"{a['matched']} of {a['top_checked']} biggest station spikes match documented events "
-        f"(major storms, a Scarborough RT shutdown); {a['level_shifts']} lasting level shifts "
-        f"were also found."
+        f"{a['matched']} of the {a['top_n']} biggest station spikes match documented events "
+        f"such as major snowstorms"
+        + (f" ({unchecked} not yet checked)" if unchecked else "")
+        + f"; {a['level_shifts']} lasting level shifts were also found."
     )
     return out
 

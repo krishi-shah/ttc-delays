@@ -262,3 +262,27 @@ def test_cache_mid_season_fresh_within_a_day(tmp_path):
     end = dt.datetime(2027, 12, 1)
     assert _cached_json(dest, lambda: [2], end, now=dt.datetime(2027, 5, 1, 20)) == [1]
     assert _cached_json(dest, lambda: [2], end, now=dt.datetime(2027, 5, 3)) == [2]
+
+
+def test_cache_used_when_refresh_fails(tmp_path, caplog):
+    import datetime as dt
+    import json
+    import os
+
+    import pytest
+
+    from src.ingest.events import _cached_json
+
+    dest = tmp_path / "nba_2026-27.json"
+    dest.write_text(json.dumps({"v": "cached"}))
+    old = dt.datetime(2026, 12, 1).timestamp()
+    os.utime(dest, (old, old))
+
+    def blocked():
+        raise ConnectionError("blocked")
+
+    got = _cached_json(dest, blocked, dt.datetime(2027, 7, 1), now=dt.datetime(2026, 12, 20))
+    assert got == {"v": "cached"}
+    assert "using cached copy" in caplog.text
+    with pytest.raises(ConnectionError):
+        _cached_json(tmp_path / "missing.json", blocked, dt.datetime(2027, 7, 1))

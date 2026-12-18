@@ -108,12 +108,22 @@ def _risk(metrics: Path) -> dict:
     }
 
 
+ANOMALY_TOP_N = 5
+
+
 def _anomalies(reports: Path) -> dict:
+    """How many of the current top spikes were checked against the public record
+    (``reports/anomaly_context.csv``) and matched. A new spike entering the top after a data
+    refresh counts as unchecked until someone adds it to the context file."""
+    top = pd.read_csv(reports / "metrics" / "anomalies.csv").head(ANOMALY_TOP_N)
     ctx = pd.read_csv(reports / "anomaly_context.csv")
+    keys = ["station", "week_start"]
+    joined = top[keys].astype(str).merge(ctx.astype({k: str for k in keys}), on=keys, how="left")
     shifts = pd.read_csv(reports / "metrics" / "level_shifts.csv")
     return {
-        "top_checked": int(len(ctx)),
-        "matched": int((ctx["status"] == "Matched").sum()),
+        "top_n": int(len(top)),
+        "checked": int(joined["status"].notna().sum()),
+        "matched": int((joined["status"] == "Matched").sum()),
         "level_shifts": int(len(shifts)),
     }
 
