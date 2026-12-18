@@ -1,0 +1,14 @@
+{
+  "subway": {
+    "rows_in": 273049,
+    "bad_min_delay": 0,
+    "bad_min_gap": 0,
+    "missing_timestamp": 0,
+    "exact_duplicates": 272,
+    "rows_out": 272777,
+    "before_eda_start": 0,
+    "rows_written": 272777,
+    "min_timestamp": "2014-01-01 00:21:00-05:00",
+    "max_timestamp": "2026-10-31 23:54:00-04:00"
+  }
+}
