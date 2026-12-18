@@ -81,3 +81,17 @@ def test_mad_is_scaled_to_standard_deviation_units():
     vals = rng.normal(100, 20, 300)  # MAD floor (5) is far below the scaled MAD (~20)
     f = flag_spikes(_weekly(vals))
     assert 15 < f["mad"].dropna().median() < 25
+
+
+def test_spike_summary_counts_only_weeks_with_a_baseline():
+    from src.anomaly.detect import spike_summary
+
+    flagged = pd.DataFrame(
+        {
+            "station": ["A", "A", "A", "B", "B"],
+            "threshold": [np.nan, 10.0, 10.0, 5.0, np.nan],
+            "is_spike": [False, True, False, True, False],
+        }
+    )
+    s = spike_summary(flagged)
+    assert s == {"weeks_with_baseline": 3, "spike_weeks": 2, "spike_share": 2 / 3, "stations": 2}

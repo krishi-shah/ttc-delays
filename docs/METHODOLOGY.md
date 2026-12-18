@@ -248,7 +248,8 @@ station (Monday-start weeks, zero-filled).
 plus 3 × MAD. The current week is never in its own baseline. The MAD is scaled by 1.4826,
 so 3 means about three robust standard deviations, and floored at 5 minutes, so a quiet
 station does not flag every week with any delay. Delay minutes are very heavy-tailed, so the
-rule still flags 3,467 of the 48,300 station-weeks that have a full baseline (7.2%). The ranked list in
+rule still flags 3,467 of the 48,300 station-weeks that have a baseline of at least 8 earlier
+weeks (7.2%; counts in `reports/metrics/anomaly_summary.json`). The ranked list in
 `reports/metrics/anomalies.csv` (top 50 by minutes above threshold) is the useful output,
 not the raw count.
 

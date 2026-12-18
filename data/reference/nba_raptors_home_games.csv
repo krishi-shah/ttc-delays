@@ -1,0 +1,618 @@
+event_start,event_end,team,league,game_type,status,start_time_imputed,game_id,venue_raw,season
+2013-10-30 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021300006,Air Canada Centre,2013-14
+2013-11-06 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300051,Air Canada Centre,2013-14
+2013-11-10 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300085,Air Canada Centre,2013-14
+2013-11-16 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300126,Air Canada Centre,2013-14
+2013-11-17 18:00:00+00:00,,Raptors,NBA,regular,final,False,0021300147,Air Canada Centre,2013-14
+2013-11-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300178,Air Canada Centre,2013-14
+2013-11-27 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300211,Air Canada Centre,2013-14
+2013-11-30 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300230,Air Canada Centre,2013-14
+2013-12-01 18:00:00+00:00,,Raptors,NBA,regular,final,False,0021300248,Air Canada Centre,2013-14
+2013-12-11 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300312,Air Canada Centre,2013-14
+2013-12-14 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300331,Air Canada Centre,2013-14
+2013-12-19 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300371,Air Canada Centre,2013-14
+2013-12-29 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300438,Air Canada Centre,2013-14
+2014-01-02 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300469,Air Canada Centre,2013-14
+2014-01-09 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300521,Air Canada Centre,2013-14
+2014-01-12 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300543,Air Canada Centre,2013-14
+2014-01-14 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300555,Air Canada Centre,2013-14
+2014-01-18 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300584,Air Canada Centre,2013-14
+2014-01-19 18:00:00+00:00,,Raptors,NBA,regular,final,False,0021300601,Air Canada Centre,2013-14
+2014-01-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300624,Air Canada Centre,2013-14
+2014-01-26 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300647,Air Canada Centre,2013-14
+2014-01-30 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300676,Air Canada Centre,2013-14
+2014-02-11 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300765,Air Canada Centre,2013-14
+2014-02-13 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300779,Air Canada Centre,2013-14
+2014-02-20 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300803,Air Canada Centre,2013-14
+2014-02-22 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300818,Air Canada Centre,2013-14
+2014-02-23 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021300836,Air Canada Centre,2013-14
+2014-02-28 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300864,Air Canada Centre,2013-14
+2014-03-02 21:00:00+00:00,,Raptors,NBA,regular,final,False,0021300884,Air Canada Centre,2013-14
+2014-03-08 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021300919,Air Canada Centre,2013-14
+2014-03-12 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021300960,Air Canada Centre,2013-14
+2014-03-14 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021300974,Air Canada Centre,2013-14
+2014-03-16 17:00:00+00:00,,Raptors,NBA,regular,final,False,0021300988,Air Canada Centre,2013-14
+2014-03-21 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301024,Air Canada Centre,2013-14
+2014-03-23 17:00:00+00:00,,Raptors,NBA,regular,final,False,0021301040,Air Canada Centre,2013-14
+2014-03-28 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301076,Air Canada Centre,2013-14
+2014-04-02 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301118,Air Canada Centre,2013-14
+2014-04-04 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301131,Air Canada Centre,2013-14
+2014-04-09 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301164,Air Canada Centre,2013-14
+2014-04-11 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301177,Air Canada Centre,2013-14
+2014-04-14 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021301205,Air Canada Centre,2013-14
+2014-04-19 16:30:00+00:00,,Raptors,NBA,playoff,final,False,0041300121,Air Canada Centre,2013-14
+2014-04-22 23:30:00+00:00,,Raptors,NBA,playoff,final,False,0041300122,Air Canada Centre,2013-14
+2014-04-30 23:30:00+00:00,,Raptors,NBA,playoff,final,False,0041300125,Air Canada Centre,2013-14
+2014-05-04 17:00:00+00:00,,Raptors,NBA,playoff,final,False,0041300127,Air Canada Centre,2013-14
+2014-10-29 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021400008,Air Canada Centre,2014-15
+2014-11-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400052,Air Canada Centre,2014-15
+2014-11-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400077,Air Canada Centre,2014-15
+2014-11-10 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021400093,Air Canada Centre,2014-15
+2014-11-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400103,Air Canada Centre,2014-15
+2014-11-14 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021400119,Air Canada Centre,2014-15
+2014-11-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400134,Air Canada Centre,2014-15
+2014-11-20 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400166,Air Canada Centre,2014-15
+2014-11-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400175,Air Canada Centre,2014-15
+2014-11-25 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400201,Air Canada Centre,2014-15
+2014-11-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400227,Air Canada Centre,2014-15
+2014-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400281,Air Canada Centre,2014-15
+2014-12-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400304,Air Canada Centre,2014-15
+2014-12-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400333,Air Canada Centre,2014-15
+2014-12-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400359,Air Canada Centre,2014-15
+2014-12-18 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021400374,Air Canada Centre,2014-15
+2014-12-21 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021400400,Air Canada Centre,2014-15
+2015-01-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400535,Air Canada Centre,2014-15
+2015-01-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400553,Air Canada Centre,2014-15
+2015-01-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400565,Air Canada Centre,2014-15
+2015-01-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400578,Air Canada Centre,2014-15
+2015-01-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400592,Air Canada Centre,2014-15
+2015-01-18 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021400608,Air Canada Centre,2014-15
+2015-01-26 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021400664,Air Canada Centre,2014-15
+2015-01-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400684,Air Canada Centre,2014-15
+2015-02-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400721,Air Canada Centre,2014-15
+2015-02-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400734,Air Canada Centre,2014-15
+2015-02-07 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021400752,Air Canada Centre,2014-15
+2015-02-09 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021400772,Air Canada Centre,2014-15
+2015-02-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400791,Air Canada Centre,2014-15
+2015-02-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400861,Air Canada Centre,2014-15
+2015-03-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021400900,Air Canada Centre,2014-15
+2015-03-13 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021400970,Air Canada Centre,2014-15
+2015-03-15 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021400987,Air Canada Centre,2014-15
+2015-03-18 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021401008,Air Canada Centre,2014-15
+2015-03-22 20:00:00+00:00,,Raptors,NBA,regular,final,False,0021401041,Air Canada Centre,2014-15
+2015-03-25 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021401065,Air Canada Centre,2014-15
+2015-03-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021401080,Air Canada Centre,2014-15
+2015-03-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021401104,Air Canada Centre,2014-15
+2015-04-04 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021401140,Air Canada Centre,2014-15
+2015-04-15 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021401228,Air Canada Centre,2014-15
+2015-04-18 16:30:00+00:00,,Raptors,NBA,playoff,final,False,0041400131,Air Canada Centre,2014-15
+2015-04-22 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041400132,Air Canada Centre,2014-15
+2015-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021500009,Air Canada Centre,2015-16
+2015-11-01 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500042,Air Canada Centre,2015-16
+2015-11-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500109,Air Canada Centre,2015-16
+2015-11-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500131,Air Canada Centre,2015-16
+2015-11-26 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500219,Air Canada Centre,2015-16
+2015-11-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500250,Air Canada Centre,2015-16
+2015-12-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500278,Air Canada Centre,2015-16
+2015-12-05 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021500290,Air Canada Centre,2015-16
+2015-12-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500308,Air Canada Centre,2015-16
+2015-12-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500323,Air Canada Centre,2015-16
+2015-12-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500337,Air Canada Centre,2015-16
+2015-12-13 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500355,Air Canada Centre,2015-16
+2015-12-20 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500408,Air Canada Centre,2015-16
+2015-12-23 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500421,Air Canada Centre,2015-16
+2015-12-31 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500477,Air Canada Centre,2015-16
+2016-01-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500492,Air Canada Centre,2015-16
+2016-01-03 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021500507,Air Canada Centre,2015-16
+2016-01-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500621,Air Canada Centre,2015-16
+2016-01-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500633,Air Canada Centre,2015-16
+2016-01-23 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021500649,Air Canada Centre,2015-16
+2016-01-24 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500666,Air Canada Centre,2015-16
+2016-01-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500680,Air Canada Centre,2015-16
+2016-01-29 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021500694,Air Canada Centre,2015-16
+2016-01-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021500708,Air Canada Centre,2015-16
+2016-02-21 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021500829,Air Canada Centre,2015-16
+2016-02-25 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500849,Air Canada Centre,2015-16
+2016-02-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500864,Air Canada Centre,2015-16
+2016-03-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500900,Air Canada Centre,2015-16
+2016-03-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500916,Air Canada Centre,2015-16
+2016-03-06 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021500936,Air Canada Centre,2015-16
+2016-03-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500944,Air Canada Centre,2015-16
+2016-03-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021500959,Air Canada Centre,2015-16
+2016-03-13 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021500977,Air Canada Centre,2015-16
+2016-03-14 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021500991,Air Canada Centre,2015-16
+2016-03-18 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501023,Air Canada Centre,2015-16
+2016-03-20 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021501038,Air Canada Centre,2015-16
+2016-03-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501098,Air Canada Centre,2015-16
+2016-03-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501113,Air Canada Centre,2015-16
+2016-04-05 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501156,Air Canada Centre,2015-16
+2016-04-08 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501183,Air Canada Centre,2015-16
+2016-04-12 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021501214,Air Canada Centre,2015-16
+2016-04-16 16:30:00+00:00,,Raptors,NBA,playoff,final,False,0041500111,Air Canada Centre,2015-16
+2016-04-18 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500112,Air Canada Centre,2015-16
+2016-04-26 22:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500115,Air Canada Centre,2015-16
+2016-05-02 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500117,Air Canada Centre,2015-16
+2016-05-04 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500211,Air Canada Centre,2015-16
+2016-05-06 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500212,Air Canada Centre,2015-16
+2016-05-12 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041500215,Air Canada Centre,2015-16
+2016-05-15 19:30:00+00:00,,Raptors,NBA,playoff,final,False,0041500217,Air Canada Centre,2015-16
+2016-05-22 00:30:00+00:00,,Raptors,NBA,playoff,final,False,0041500303,Air Canada Centre,2015-16
+2016-05-24 00:30:00+00:00,,Raptors,NBA,playoff,final,False,0041500304,Air Canada Centre,2015-16
+2016-05-28 00:30:00+00:00,,Raptors,NBA,playoff,final,False,0041500306,Air Canada Centre,2015-16
+2016-10-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021600007,Air Canada Centre,2016-17
+2016-10-28 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600018,Air Canada Centre,2016-17
+2016-10-31 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021600042,Air Canada Centre,2016-17
+2016-11-04 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021600071,Air Canada Centre,2016-17
+2016-11-06 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600089,Air Canada Centre,2016-17
+2016-11-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600131,Air Canada Centre,2016-17
+2016-11-17 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021600165,Air Canada Centre,2016-17
+2016-11-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600254,Air Canada Centre,2016-17
+2016-12-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600268,Air Canada Centre,2016-17
+2016-12-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600284,Air Canada Centre,2016-17
+2016-12-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600293,Air Canada Centre,2016-17
+2016-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600305,Air Canada Centre,2016-17
+2016-12-09 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021600331,Air Canada Centre,2016-17
+2016-12-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600362,Air Canada Centre,2016-17
+2016-12-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600392,Air Canada Centre,2016-17
+2016-12-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600420,Air Canada Centre,2016-17
+2017-01-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600537,Air Canada Centre,2016-17
+2017-01-08 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600563,Air Canada Centre,2016-17
+2017-01-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600572,Air Canada Centre,2016-17
+2017-01-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600592,Air Canada Centre,2016-17
+2017-01-15 20:00:00+00:00,,Raptors,NBA,regular,final,False,0021600606,Air Canada Centre,2016-17
+2017-01-22 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600663,Air Canada Centre,2016-17
+2017-01-25 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021600674,Air Canada Centre,2016-17
+2017-01-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600698,Air Canada Centre,2016-17
+2017-01-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600715,Air Canada Centre,2016-17
+2017-02-01 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021600725,Air Canada Centre,2016-17
+2017-02-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600771,Air Canada Centre,2016-17
+2017-02-12 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600818,Air Canada Centre,2016-17
+2017-02-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600837,Air Canada Centre,2016-17
+2017-02-25 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021600858,Air Canada Centre,2016-17
+2017-02-26 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021600878,Air Canada Centre,2016-17
+2017-03-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021600896,Air Canada Centre,2016-17
+2017-03-13 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021600992,Air Canada Centre,2016-17
+2017-03-16 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021601015,Air Canada Centre,2016-17
+2017-03-19 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021601040,Air Canada Centre,2016-17
+2017-03-21 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021601051,Air Canada Centre,2016-17
+2017-03-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021601097,Air Canada Centre,2016-17
+2017-03-29 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021601114,Air Canada Centre,2016-17
+2017-03-31 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021601126,Air Canada Centre,2016-17
+2017-04-02 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021601147,Air Canada Centre,2016-17
+2017-04-07 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021601180,Air Canada Centre,2016-17
+2017-04-15 21:30:00+00:00,,Raptors,NBA,playoff,final,False,0041600121,Air Canada Centre,2016-17
+2017-04-18 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041600122,Air Canada Centre,2016-17
+2017-04-24 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041600125,Air Canada Centre,2016-17
+2017-05-05 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041600213,Air Canada Centre,2016-17
+2017-05-07 19:30:00+00:00,,Raptors,NBA,playoff,final,False,0041600214,Air Canada Centre,2016-17
+2017-10-19 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021700014,Air Canada Centre,2017-18
+2017-10-21 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021700027,Air Canada Centre,2017-18
+2017-11-05 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021700139,Air Canada Centre,2017-18
+2017-11-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700153,Air Canada Centre,2017-18
+2017-11-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700165,Air Canada Centre,2017-18
+2017-11-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700221,Air Canada Centre,2017-18
+2017-11-19 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021700237,Air Canada Centre,2017-18
+2017-11-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700307,Air Canada Centre,2017-18
+2017-12-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700319,Air Canada Centre,2017-18
+2017-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700350,Air Canada Centre,2017-18
+2017-12-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700424,Air Canada Centre,2017-18
+2017-12-17 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021700437,Air Canada Centre,2017-18
+2017-12-23 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021700480,Air Canada Centre,2017-18
+2017-12-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700522,Air Canada Centre,2017-18
+2018-01-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700546,Air Canada Centre,2017-18
+2018-01-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700599,Air Canada Centre,2017-18
+2018-01-12 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021700615,Air Canada Centre,2017-18
+2018-01-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700631,Air Canada Centre,2017-18
+2018-01-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700656,Air Canada Centre,2017-18
+2018-01-20 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021700667,Air Canada Centre,2017-18
+2018-01-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700716,Air Canada Centre,2017-18
+2018-01-28 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021700735,Air Canada Centre,2017-18
+2018-01-31 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700746,Air Canada Centre,2017-18
+2018-02-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700769,Air Canada Centre,2017-18
+2018-02-04 17:00:00+00:00,,Raptors,NBA,regular,final,False,0021700787,Air Canada Centre,2017-18
+2018-02-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700798,Air Canada Centre,2017-18
+2018-02-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700812,Air Canada Centre,2017-18
+2018-02-14 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021700847,Air Canada Centre,2017-18
+2018-02-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700876,Air Canada Centre,2017-18
+2018-02-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700901,Air Canada Centre,2017-18
+2018-03-04 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021700944,Air Canada Centre,2017-18
+2018-03-07 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021700958,Air Canada Centre,2017-18
+2018-03-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021700979,Air Canada Centre,2017-18
+2018-03-16 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021701031,Air Canada Centre,2017-18
+2018-03-18 17:00:00+00:00,,Raptors,NBA,regular,final,False,0021701046,Air Canada Centre,2017-18
+2018-03-23 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021701082,Air Canada Centre,2017-18
+2018-03-25 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021701097,Air Canada Centre,2017-18
+2018-03-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021701109,Air Canada Centre,2017-18
+2018-04-05 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021701171,Air Canada Centre,2017-18
+2018-04-06 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021701187,Air Canada Centre,2017-18
+2018-04-08 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021701200,Air Canada Centre,2017-18
+2018-04-14 21:30:00+00:00,,Raptors,NBA,playoff,final,False,0041700101,Air Canada Centre,2017-18
+2018-04-17 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041700102,Air Canada Centre,2017-18
+2018-04-25 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041700105,Air Canada Centre,2017-18
+2018-05-02 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041700201,Air Canada Centre,2017-18
+2018-05-03 22:00:00+00:00,,Raptors,NBA,playoff,final,False,0041700202,Air Canada Centre,2017-18
+2018-10-17 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021800008,Scotiabank Arena,2018-19
+2018-10-20 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021800019,Scotiabank Arena,2018-19
+2018-10-22 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021800041,Scotiabank Arena,2018-19
+2018-10-24 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021800055,Scotiabank Arena,2018-19
+2018-10-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021800069,Scotiabank Arena,2018-19
+2018-10-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021800100,Scotiabank Arena,2018-19
+2018-11-10 20:00:00+00:00,,Raptors,NBA,regular,final,False,0021800174,Scotiabank Arena,2018-19
+2018-11-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800192,Scotiabank Arena,2018-19
+2018-11-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800206,Scotiabank Arena,2018-19
+2018-11-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800271,Scotiabank Arena,2018-19
+2018-11-25 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021800290,Scotiabank Arena,2018-19
+2018-11-30 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800316,Scotiabank Arena,2018-19
+2018-12-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800347,Scotiabank Arena,2018-19
+2018-12-06 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800359,Scotiabank Arena,2018-19
+2018-12-09 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021800388,Scotiabank Arena,2018-19
+2018-12-20 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800459,Scotiabank Arena,2018-19
+2018-12-22 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021800470,Scotiabank Arena,2018-19
+2018-12-30 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021800538,Scotiabank Arena,2018-19
+2019-01-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800549,Scotiabank Arena,2018-19
+2019-01-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800589,Scotiabank Arena,2018-19
+2019-01-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800602,Scotiabank Arena,2018-19
+2019-01-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800624,Scotiabank Arena,2018-19
+2019-01-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800668,Scotiabank Arena,2018-19
+2019-01-20 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800684,Scotiabank Arena,2018-19
+2019-01-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021800702,Scotiabank Arena,2018-19
+2019-02-01 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800766,Scotiabank Arena,2018-19
+2019-02-03 20:00:00+00:00,,Raptors,NBA,regular,final,False,0021800789,Scotiabank Arena,2018-19
+2019-02-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800842,Scotiabank Arena,2018-19
+2019-02-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021800857,Scotiabank Arena,2018-19
+2019-02-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021800876,Scotiabank Arena,2018-19
+2019-02-24 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021800894,Scotiabank Arena,2018-19
+2019-02-27 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800909,Scotiabank Arena,2018-19
+2019-03-02 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800930,Scotiabank Arena,2018-19
+2019-03-06 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021800961,Scotiabank Arena,2018-19
+2019-03-15 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021801023,Scotiabank Arena,2018-19
+2019-03-18 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021801053,Scotiabank Arena,2018-19
+2019-03-22 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021801083,Scotiabank Arena,2018-19
+2019-03-24 22:00:00+00:00,,Raptors,NBA,regular,final,False,0021801098,Scotiabank Arena,2018-19
+2019-03-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021801110,Scotiabank Arena,2018-19
+2019-04-01 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021801156,Scotiabank Arena,2018-19
+2019-04-07 16:00:00+00:00,,Raptors,NBA,regular,final,False,0021801195,Scotiabank Arena,2018-19
+2019-04-13 21:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800111,Scotiabank Arena,2018-19
+2019-04-17 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800112,Scotiabank Arena,2018-19
+2019-04-23 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800115,Scotiabank Arena,2018-19
+2019-04-27 23:30:00+00:00,,Raptors,NBA,playoff,final,False,0041800211,Scotiabank Arena,2018-19
+2019-04-30 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800212,Scotiabank Arena,2018-19
+2019-05-08 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800215,Scotiabank Arena,2018-19
+2019-05-12 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800217,Scotiabank Arena,2018-19
+2019-05-19 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800303,Scotiabank Arena,2018-19
+2019-05-22 00:30:00+00:00,,Raptors,NBA,playoff,final,False,0041800304,Scotiabank Arena,2018-19
+2019-05-26 00:30:00+00:00,,Raptors,NBA,playoff,final,False,0041800306,Scotiabank Arena,2018-19
+2019-05-31 01:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800401,Scotiabank Arena,2018-19
+2019-06-03 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800402,Scotiabank Arena,2018-19
+2019-06-11 01:00:00+00:00,,Raptors,NBA,playoff,final,False,0041800405,Scotiabank Arena,2018-19
+2019-10-23 00:01:00+00:00,,Raptors,NBA,regular,final,False,0021900001,Scotiabank Arena,2019-20
+2019-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021900044,Scotiabank Arena,2019-20
+2019-10-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0021900060,Scotiabank Arena,2019-20
+2019-11-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900106,Scotiabank Arena,2019-20
+2019-11-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900191,Scotiabank Arena,2019-20
+2019-11-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900207,Scotiabank Arena,2019-20
+2019-11-26 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900246,Scotiabank Arena,2019-20
+2019-11-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900258,Scotiabank Arena,2019-20
+2019-12-01 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021900291,Scotiabank Arena,2019-20
+2019-12-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900301,Scotiabank Arena,2019-20
+2019-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900318,Scotiabank Arena,2019-20
+2019-12-12 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021900359,Scotiabank Arena,2019-20
+2019-12-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900381,Scotiabank Arena,2019-20
+2019-12-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900395,Scotiabank Arena,2019-20
+2019-12-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900423,Scotiabank Arena,2019-20
+2019-12-22 20:30:00+00:00,,Raptors,NBA,regular,final,False,0021900439,Scotiabank Arena,2019-20
+2019-12-25 17:00:00+00:00,,Raptors,NBA,regular,final,False,0021900455,Scotiabank Arena,2019-20
+2019-12-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021900486,Scotiabank Arena,2019-20
+2020-01-01 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021900500,Scotiabank Arena,2019-20
+2020-01-08 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021900549,Scotiabank Arena,2019-20
+2020-01-12 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021900587,Scotiabank Arena,2019-20
+2020-01-18 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021900621,Scotiabank Arena,2019-20
+2020-01-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0021900660,Scotiabank Arena,2019-20
+2020-01-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900703,Scotiabank Arena,2019-20
+2020-02-02 20:00:00+00:00,,Raptors,NBA,regular,final,False,0021900740,Scotiabank Arena,2019-20
+2020-02-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900758,Scotiabank Arena,2019-20
+2020-02-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900781,Scotiabank Arena,2019-20
+2020-02-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900796,Scotiabank Arena,2019-20
+2020-02-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900829,Scotiabank Arena,2019-20
+2020-02-23 23:00:00+00:00,,Raptors,NBA,regular,final,False,0021900843,Scotiabank Arena,2019-20
+2020-02-26 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900858,Scotiabank Arena,2019-20
+2020-02-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021900879,Scotiabank Arena,2019-20
+2020-08-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0021901243,AdventHealth Arena,2019-20
+2020-08-08 01:00:00+00:00,,Raptors,NBA,regular,final,False,0021901279,AdventHealth Arena,2019-20
+2020-08-09 18:00:00+00:00,,Raptors,NBA,regular,final,False,0021901286,VISA Athletic Center,2019-20
+2020-08-14 17:30:00+00:00,,Raptors,NBA,regular,final,False,0021901318,HP Field House,2019-20
+2020-08-17 20:00:00+00:00,,Raptors,NBA,playoff,final,False,0041900111,AdventHealth Arena,2019-20
+2020-08-19 17:30:00+00:00,,Raptors,NBA,playoff,final,False,0041900112,HP Field House,2019-20
+2020-08-30 17:00:00+00:00,,Raptors,NBA,playoff,final,False,0041900211,HP Field House,2019-20
+2020-09-01 21:30:00+00:00,,Raptors,NBA,playoff,final,False,0041900212,HP Field House,2019-20
+2020-09-07 22:30:00+00:00,,Raptors,NBA,playoff,final,False,0041900215,HP Field House,2019-20
+2020-09-12 01:00:00+00:00,,Raptors,NBA,playoff,final,False,0041900217,AdventHealth Arena,2019-20
+2020-12-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000014,Amalie Arena,2020-21
+2021-01-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000066,Amalie Arena,2020-21
+2021-01-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000097,Amalie Arena,2020-21
+2021-01-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000175,Amalie Arena,2020-21
+2021-01-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000191,Amalie Arena,2020-21
+2021-01-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000210,Amalie Arena,2020-21
+2021-01-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000220,Amalie Arena,2020-21
+2021-01-23 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000234,Amalie Arena,2020-21
+2021-01-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000277,Amalie Arena,2020-21
+2021-01-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000292,Amalie Arena,2020-21
+2021-02-01 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022000309,Amalie Arena,2020-21
+2021-02-15 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022000413,Amalie Arena,2020-21
+2021-02-22 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022000468,Amalie Arena,2020-21
+2021-02-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000484,Amalie Arena,2020-21
+2021-02-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000506,Amalie Arena,2020-21
+2021-03-04 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022000539,Amalie Arena,2020-21
+2021-03-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022000570,Amalie Arena,2020-21
+2021-03-20 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022000634,Amalie Arena,2020-21
+2021-03-24 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000668,Amalie Arena,2020-21
+2021-03-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000684,Amalie Arena,2020-21
+2021-03-28 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022000704,Amalie Arena,2020-21
+2021-04-02 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022000737,Amalie Arena,2020-21
+2021-04-05 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022000763,Amalie Arena,2020-21
+2021-04-06 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000772,Amalie Arena,2020-21
+2021-04-08 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000523,Amalie Arena,2020-21
+2021-04-13 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000824,Amalie Arena,2020-21
+2021-04-14 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000831,Amalie Arena,2020-21
+2021-04-16 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000849,Amalie Arena,2020-21
+2021-04-18 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022000865,Amalie Arena,2020-21
+2021-04-21 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022000884,Amalie Arena,2020-21
+2021-04-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000921,Amalie Arena,2020-21
+2021-04-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000930,Amalie Arena,2020-21
+2021-05-06 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022000997,Amalie Arena,2020-21
+2021-05-08 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022001014,Amalie Arena,2020-21
+2021-05-11 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022001034,Amalie Arena,2020-21
+2021-05-16 17:00:00+00:00,,Raptors,NBA,regular,final,False,0022001079,Amalie Arena,2020-21
+2021-10-20 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022100006,Scotiabank Arena,2021-22
+2021-10-23 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022100029,Scotiabank Arena,2021-22
+2021-10-25 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022100046,Scotiabank Arena,2021-22
+2021-10-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022100058,Scotiabank Arena,2021-22
+2021-10-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022100071,Scotiabank Arena,2021-22
+2021-11-05 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022100127,Scotiabank Arena,2021-22
+2021-11-07 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022100139,Scotiabank Arena,2021-22
+2021-11-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100189,Scotiabank Arena,2021-22
+2021-11-28 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022100302,Scotiabank Arena,2021-22
+2021-12-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100315,Scotiabank Arena,2021-22
+2021-12-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100329,Scotiabank Arena,2021-22
+2021-12-05 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022100351,Scotiabank Arena,2021-22
+2021-12-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100371,Scotiabank Arena,2021-22
+2021-12-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100385,Scotiabank Arena,2021-22
+2021-12-14 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022100406,Scotiabank Arena,2021-22
+2021-12-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100443,Scotiabank Arena,2021-22
+2021-12-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100510,Scotiabank Arena,2021-22
+2022-01-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100534,Scotiabank Arena,2021-22
+2022-01-02 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022100545,Scotiabank Arena,2021-22
+2022-01-05 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022100563,Scotiabank Arena,2021-22
+2022-01-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100584,Scotiabank Arena,2021-22
+2022-01-09 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022100599,Scotiabank Arena,2021-22
+2022-01-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100613,Scotiabank Arena,2021-22
+2022-01-23 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022100702,Scotiabank Arena,2021-22
+2022-01-26 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022100715,Scotiabank Arena,2021-22
+2022-02-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100784,Scotiabank Arena,2021-22
+2022-02-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100430,Scotiabank Arena,2021-22
+2022-02-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100790,Scotiabank Arena,2021-22
+2022-02-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100850,Scotiabank Arena,2021-22
+2022-03-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100928,Scotiabank Arena,2021-22
+2022-03-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100942,Scotiabank Arena,2021-22
+2022-03-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022100458,Scotiabank Arena,2021-22
+2022-03-18 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101051,Scotiabank Arena,2021-22
+2022-03-24 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101095,Scotiabank Arena,2021-22
+2022-03-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101109,Scotiabank Arena,2021-22
+2022-03-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101127,Scotiabank Arena,2021-22
+2022-03-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101141,Scotiabank Arena,2021-22
+2022-04-03 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022101172,Scotiabank Arena,2021-22
+2022-04-05 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101182,Scotiabank Arena,2021-22
+2022-04-07 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101197,Scotiabank Arena,2021-22
+2022-04-08 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022101206,Scotiabank Arena,2021-22
+2022-04-21 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0042100133,Scotiabank Arena,2021-22
+2022-04-23 18:00:00+00:00,,Raptors,NBA,playoff,final,False,0042100134,Scotiabank Arena,2021-22
+2022-04-28 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0042100136,Scotiabank Arena,2021-22
+2022-10-19 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022200008,Scotiabank Arena,2022-23
+2022-10-26 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022200059,Scotiabank Arena,2022-23
+2022-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022200073,Scotiabank Arena,2022-23
+2022-10-31 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022200099,Scotiabank Arena,2022-23
+2022-11-06 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022200141,Scotiabank Arena,2022-23
+2022-11-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200165,Scotiabank Arena,2022-23
+2022-11-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200215,Scotiabank Arena,2022-23
+2022-11-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200266,Scotiabank Arena,2022-23
+2022-11-26 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022200286,Scotiabank Arena,2022-23
+2022-11-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200303,Scotiabank Arena,2022-23
+2022-12-04 01:00:00+00:00,,Raptors,NBA,regular,final,False,0022200340,Scotiabank Arena,2022-23
+2022-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200355,Scotiabank Arena,2022-23
+2022-12-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200366,Scotiabank Arena,2022-23
+2022-12-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200417,Scotiabank Arena,2022-23
+2022-12-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200433,Scotiabank Arena,2022-23
+2022-12-18 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022200448,Scotiabank Arena,2022-23
+2022-12-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200509,Scotiabank Arena,2022-23
+2022-12-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200526,Scotiabank Arena,2022-23
+2022-12-31 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200531,Scotiabank Arena,2022-23
+2023-01-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200569,Scotiabank Arena,2022-23
+2023-01-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200582,Scotiabank Arena,2022-23
+2023-01-08 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022200597,Scotiabank Arena,2022-23
+2023-01-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200613,Scotiabank Arena,2022-23
+2023-01-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200629,Scotiabank Arena,2022-23
+2023-01-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200644,Scotiabank Arena,2022-23
+2023-01-21 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022200692,Scotiabank Arena,2022-23
+2023-01-22 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022200700,Scotiabank Arena,2022-23
+2023-02-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200826,Scotiabank Arena,2022-23
+2023-02-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200839,Scotiabank Arena,2022-23
+2023-02-12 20:00:00+00:00,,Raptors,NBA,regular,final,False,0022200856,Scotiabank Arena,2022-23
+2023-02-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200868,Scotiabank Arena,2022-23
+2023-02-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200890,Scotiabank Arena,2022-23
+2023-03-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022200925,Scotiabank Arena,2022-23
+2023-03-14 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022201029,Scotiabank Arena,2022-23
+2023-03-16 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022201044,Scotiabank Arena,2022-23
+2023-03-18 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022201058,Scotiabank Arena,2022-23
+2023-03-22 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022201085,Scotiabank Arena,2022-23
+2023-03-24 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022201099,Scotiabank Arena,2022-23
+2023-03-26 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022201119,Scotiabank Arena,2022-23
+2023-03-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022201132,Scotiabank Arena,2022-23
+2023-04-09 17:00:00+00:00,,Raptors,NBA,regular,final,False,0022201221,Scotiabank Arena,2022-23
+2023-04-12 23:00:00+00:00,,Raptors,NBA,playoff,final,False,0052200111,Scotiabank Arena,2022-23
+2023-10-25 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022300069,Scotiabank Arena,2023-24
+2023-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022300092,Scotiabank Arena,2023-24
+2023-10-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022300105,Scotiabank Arena,2023-24
+2023-11-01 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022300116,Scotiabank Arena,2023-24
+2023-11-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300189,Scotiabank Arena,2023-24
+2023-11-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300195,Scotiabank Arena,2023-24
+2023-11-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300031,Scotiabank Arena,2023-24
+2023-11-19 21:00:00+00:00,,Raptors,NBA,regular,final,False,0022300211,Scotiabank Arena,2023-24
+2023-11-25 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300046,Scotiabank Arena,2023-24
+2023-11-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300260,Scotiabank Arena,2023-24
+2023-12-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300276,Scotiabank Arena,2023-24
+2023-12-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022301207,Scotiabank Arena,2023-24
+2023-12-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300313,Scotiabank Arena,2023-24
+2023-12-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300330,Scotiabank Arena,2023-24
+2023-12-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300354,Scotiabank Arena,2023-24
+2023-12-21 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300369,Scotiabank Arena,2023-24
+2023-12-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300395,Scotiabank Arena,2023-24
+2024-01-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300452,Scotiabank Arena,2023-24
+2024-01-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300563,Scotiabank Arena,2023-24
+2024-01-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300574,Scotiabank Arena,2023-24
+2024-01-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300580,Scotiabank Arena,2023-24
+2024-01-23 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300609,Scotiabank Arena,2023-24
+2024-01-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300637,Scotiabank Arena,2023-24
+2024-02-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300744,Scotiabank Arena,2023-24
+2024-02-11 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300756,Scotiabank Arena,2023-24
+2024-02-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300764,Scotiabank Arena,2023-24
+2024-02-15 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300782,Scotiabank Arena,2023-24
+2024-02-23 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022300795,Scotiabank Arena,2023-24
+2024-02-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300844,Scotiabank Arena,2023-24
+2024-03-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300860,Scotiabank Arena,2023-24
+2024-03-03 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022300875,Scotiabank Arena,2023-24
+2024-03-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022300890,Scotiabank Arena,2023-24
+2024-03-15 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022300963,Scotiabank Arena,2023-24
+2024-03-20 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022300999,Scotiabank Arena,2023-24
+2024-03-22 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022301012,Scotiabank Arena,2023-24
+2024-03-25 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022301036,Scotiabank Arena,2023-24
+2024-03-27 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022301053,Scotiabank Arena,2023-24
+2024-03-31 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022301080,Scotiabank Arena,2023-24
+2024-04-02 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022301094,Scotiabank Arena,2023-24
+2024-04-07 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022301137,Scotiabank Arena,2023-24
+2024-04-09 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022301146,Scotiabank Arena,2023-24
+2024-10-23 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400067,Scotiabank Arena,2024-25
+2024-10-25 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022400078,Scotiabank Arena,2024-25
+2024-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400107,Scotiabank Arena,2024-25
+2024-11-01 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400137,Scotiabank Arena,2024-25
+2024-11-02 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400143,Scotiabank Arena,2024-25
+2024-11-16 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022400011,Scotiabank Arena,2024-25
+2024-11-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400247,Scotiabank Arena,2024-25
+2024-11-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400261,Scotiabank Arena,2024-25
+2024-12-01 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022400309,Scotiabank Arena,2024-25
+2024-12-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400054,Scotiabank Arena,2024-25
+2024-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400328,Scotiabank Arena,2024-25
+2024-12-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400344,Scotiabank Arena,2024-25
+2024-12-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400359,Scotiabank Arena,2024-25
+2024-12-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022401223,Scotiabank Arena,2024-25
+2024-12-20 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400364,Scotiabank Arena,2024-25
+2024-12-22 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022400388,Scotiabank Arena,2024-25
+2024-12-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022400438,Scotiabank Arena,2024-25
+2025-01-02 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400459,Scotiabank Arena,2024-25
+2025-01-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400470,Scotiabank Arena,2024-25
+2025-01-07 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400497,Scotiabank Arena,2024-25
+2025-01-14 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400550,Scotiabank Arena,2024-25
+2025-01-16 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400562,Scotiabank Arena,2024-25
+2025-01-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400608,Scotiabank Arena,2024-25
+2025-01-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400654,Scotiabank Arena,2024-25
+2025-02-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400682,Scotiabank Arena,2024-25
+2025-02-02 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022400697,Scotiabank Arena,2024-25
+2025-02-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400713,Scotiabank Arena,2024-25
+2025-02-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400722,Scotiabank Arena,2024-25
+2025-02-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400774,Scotiabank Arena,2024-25
+2025-02-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400800,Scotiabank Arena,2024-25
+2025-02-23 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022400816,Scotiabank Arena,2024-25
+2025-02-26 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022400829,Scotiabank Arena,2024-25
+2025-03-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400905,Scotiabank Arena,2024-25
+2025-03-09 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022400915,Scotiabank Arena,2024-25
+2025-03-10 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400932,Scotiabank Arena,2024-25
+2025-03-12 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022400947,Scotiabank Arena,2024-25
+2025-03-23 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022401033,Scotiabank Arena,2024-25
+2025-03-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022401069,Scotiabank Arena,2024-25
+2025-04-03 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022401116,Scotiabank Arena,2024-25
+2025-04-04 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022401121,Scotiabank Arena,2024-25
+2025-04-09 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022401158,Scotiabank Arena,2024-25
+2025-10-24 22:30:00+00:00,,Raptors,NBA,regular,final,False,0022500092,Scotiabank Arena,2025-26
+2025-10-29 22:30:00+00:00,,Raptors,NBA,regular,final,False,0022500131,Scotiabank Arena,2025-26
+2025-11-02 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022500152,Scotiabank Arena,2025-26
+2025-11-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500165,Scotiabank Arena,2025-26
+2025-11-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500245,Scotiabank Arena,2025-26
+2025-11-22 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500050,Scotiabank Arena,2025-26
+2025-11-23 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022500279,Scotiabank Arena,2025-26
+2025-11-25 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022500284,Scotiabank Arena,2025-26
+2025-11-27 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500063,Scotiabank Arena,2025-26
+2025-12-03 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500319,Scotiabank Arena,2025-26
+2025-12-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500336,Scotiabank Arena,2025-26
+2025-12-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500344,Scotiabank Arena,2025-26
+2025-12-07 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022500358,Scotiabank Arena,2025-26
+2025-12-10 01:30:00+00:00,,Raptors,NBA,regular,final,False,0022501202,Scotiabank Arena,2025-26
+2025-12-21 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022500388,Scotiabank Arena,2025-26
+2025-12-28 20:30:00+00:00,,Raptors,NBA,regular,final,False,0022500441,Scotiabank Arena,2025-26
+2025-12-30 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500451,Scotiabank Arena,2025-26
+2026-01-01 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500468,Scotiabank Arena,2025-26
+2026-01-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500488,Scotiabank Arena,2025-26
+2026-01-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500504,Scotiabank Arena,2025-26
+2026-01-11 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022500550,Scotiabank Arena,2025-26
+2026-01-13 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500560,Scotiabank Arena,2025-26
+2026-01-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500590,Scotiabank Arena,2025-26
+2026-01-29 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500675,Scotiabank Arena,2025-26
+2026-02-01 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022500706,Scotiabank Arena,2025-26
+2026-02-05 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500727,Scotiabank Arena,2025-26
+2026-02-06 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500736,Scotiabank Arena,2025-26
+2026-02-08 20:00:00+00:00,,Raptors,NBA,regular,final,False,0022500759,Scotiabank Arena,2025-26
+2026-02-12 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500781,Scotiabank Arena,2025-26
+2026-02-25 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500834,Scotiabank Arena,2025-26
+2026-02-26 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500843,Scotiabank Arena,2025-26
+2026-03-04 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022500887,Scotiabank Arena,2025-26
+2026-03-08 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022500924,Scotiabank Arena,2025-26
+2026-03-13 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022500963,Scotiabank Arena,2025-26
+2026-03-15 19:30:00+00:00,,Raptors,NBA,regular,final,False,0022500978,Scotiabank Arena,2025-26
+2026-03-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022501071,Scotiabank Arena,2025-26
+2026-03-29 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022501086,Scotiabank Arena,2025-26
+2026-04-02 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022501108,Scotiabank Arena,2025-26
+2026-04-07 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022501151,Scotiabank Arena,2025-26
+2026-04-09 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022501165,Scotiabank Arena,2025-26
+2026-04-12 22:00:00+00:00,,Raptors,NBA,regular,final,False,0022501192,Scotiabank Arena,2025-26
+2026-04-24 00:00:00+00:00,,Raptors,NBA,playoff,final,False,0042500133,Scotiabank Arena,2025-26
+2026-04-26 17:00:00+00:00,,Raptors,NBA,playoff,final,False,0042500134,Scotiabank Arena,2025-26
+2026-05-01 23:30:00+00:00,,Raptors,NBA,playoff,final,False,0042500136,Scotiabank Arena,2025-26
+2026-10-21 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022600088,Scotiabank Arena,2026-27
+2026-10-28 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022600136,Scotiabank Arena,2026-27
+2026-10-30 23:30:00+00:00,,Raptors,NBA,regular,final,False,0022600019,Scotiabank Arena,2026-27
+2026-11-10 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600206,Scotiabank Arena,2026-27
+2026-11-12 00:00:00+00:00,,Raptors,NBA,regular,final,False,0022600219,Scotiabank Arena,2026-27
+2026-11-15 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022600241,Scotiabank Arena,2026-27
+2026-11-18 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600253,Scotiabank Arena,2026-27
+2026-11-19 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600263,Scotiabank Arena,2026-27
+2026-11-24 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600290,Scotiabank Arena,2026-27
+2026-11-28 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600067,Scotiabank Arena,2026-27
+2026-11-29 23:00:00+00:00,,Raptors,NBA,regular,final,False,0022600308,Scotiabank Arena,2026-27
+2026-12-08 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022601213,Scotiabank Arena,2026-27
+2026-12-17 00:30:00+00:00,,Raptors,NBA,regular,final,False,0022600374,Scotiabank Arena,2026-27
+2026-12-19 00:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600390,Scotiabank Arena,2026-27
+2026-12-20 20:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600401,Scotiabank Arena,2026-27
+2026-12-29 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600458,Scotiabank Arena,2026-27
+2026-12-31 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600472,Scotiabank Arena,2026-27
+2027-01-02 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600488,Scotiabank Arena,2026-27
+2027-01-04 00:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600505,Scotiabank Arena,2026-27
+2027-01-08 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600535,Scotiabank Arena,2026-27
+2027-01-09 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600544,Scotiabank Arena,2026-27
+2027-01-10 23:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600560,Scotiabank Arena,2026-27
+2027-01-13 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600571,Scotiabank Arena,2026-27
+2027-01-14 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600581,Scotiabank Arena,2026-27
+2027-01-16 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600595,Scotiabank Arena,2026-27
+2027-01-20 00:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600619,Scotiabank Arena,2026-27
+2027-01-28 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600681,Scotiabank Arena,2026-27
+2027-01-30 00:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600694,Scotiabank Arena,2026-27
+2027-01-31 23:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600710,Scotiabank Arena,2026-27
+2027-02-07 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600758,Scotiabank Arena,2026-27
+2027-02-07 23:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600766,Scotiabank Arena,2026-27
+2027-02-13 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600804,Scotiabank Arena,2026-27
+2027-02-27 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600860,Scotiabank Arena,2026-27
+2027-03-06 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600913,Scotiabank Arena,2026-27
+2027-03-11 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600947,Scotiabank Arena,2026-27
+2027-03-14 21:00:00+00:00,,Raptors,NBA,regular,scheduled,False,0022600978,Scotiabank Arena,2026-27
+2027-03-19 23:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022601015,Scotiabank Arena,2026-27
+2027-04-03 00:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022601124,Scotiabank Arena,2026-27
+2027-04-04 19:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022601136,Scotiabank Arena,2026-27
+2027-04-06 23:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022601148,Scotiabank Arena,2026-27
+2027-04-07 23:30:00+00:00,,Raptors,NBA,regular,scheduled,False,0022601160,Scotiabank Arena,2026-27

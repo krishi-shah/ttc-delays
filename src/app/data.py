@@ -158,6 +158,32 @@ def findings(k: dict) -> dict[str, str]:
     return out
 
 
+def verdicts(k: dict) -> dict[str, tuple[str, str]]:
+    """A short badge (text, colour) per finding in ``findings``, decided by the same numbers."""
+    f, r, g, s, a = k["forecast"], k["risk"], k["game_nights"], k["snow"], k["anomalies"]
+    beats_mean = (
+        f["lightgbm_skill_vs_naive"] > f["hist_mean_skill_vs_naive"]
+        and f["folds_lightgbm_beats_hist_mean"] * 2 > f["n_folds"]
+    )
+    risk_wins = r["brier_skill"] > 0 and r["auc"]["lightgbm_risk"] > r["auc"]["hist_rate"]
+    n_sig = s["n_significant"]
+    return {
+        "Forecasting": ("Beats both baselines", "green")
+        if beats_mean
+        else ("No better than a simple average", "gray"),
+        "Major-delay risk": ("Beats the usual rate", "green")
+        if risk_wins
+        else ("No better than the usual rate", "gray"),
+        "Game nights": ("No clear effect", "gray")
+        if g["ci_low"] <= 0 <= g["ci_high"]
+        else ("Clear effect", "green"),
+        "Snowstorms": ("Not statistically clear", "gray")
+        if n_sig == 0
+        else (f"{n_sig} line{'s' if n_sig != 1 else ''} clear", "green"),
+        "Unusual weeks": (f"{a['matched']} of {a['top_n']} matched", "blue"),
+    }
+
+
 def station_title(name: str) -> str:
     """Display form of an upper-case station name: 'MCCOWAN' -> 'McCowan'."""
     words = []

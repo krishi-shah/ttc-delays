@@ -9,8 +9,14 @@ import plotly.express as px
 import streamlit as st
 
 from src.app.data import LINE_COLORS, LINE_NAMES, image, load
+from src.app.ui import chart, page_header
 
-st.title("What drives delays")
+page_header(
+    "What drives delays",
+    "Which inputs the forecast leans on, and which recorded causes add up to the most lost "
+    "minutes on each line.",
+    eyebrow="Explore",
+)
 
 st.header("What the forecast model relies on")
 st.image(image("shap_summary.png"), width=760)
@@ -22,12 +28,8 @@ st.caption(
 
 st.header("Top causes")
 tc = load("top_causes.parquet")
-line = st.radio(
-    "Line",
-    [ln for ln in LINE_NAMES if ln in set(tc["line"])],
-    format_func=LINE_NAMES.get,
-    horizontal=True,
-)
+opts = [ln for ln in LINE_NAMES if ln in set(tc["line"])]
+line = st.segmented_control("Line", opts, format_func=LINE_NAMES.get, default=opts[0]) or opts[0]
 t = tc[tc["line"] == line].sort_values("minutes")
 fig = px.bar(
     t,
@@ -37,10 +39,14 @@ fig = px.bar(
     hover_data=["incidents"],
     color_discrete_sequence=[LINE_COLORS[line]],
 )
-fig.update_layout(
+fig.update_traces(marker_line_width=0, hovertemplate="%{y}: %{x:,} minutes<extra></extra>")
+chart(
+    fig,
+    height=520,
     xaxis_title="Delay minutes since 2019",
     yaxis_title="",
-    margin=dict(l=10, r=10, t=10, b=10),
-    height=520,
+    bargap=0.35,
+    margin=dict(t=16),
+    xaxis=dict(showgrid=True),
+    yaxis=dict(showgrid=False),
 )
-st.plotly_chart(fig, width="stretch")

@@ -219,6 +219,13 @@ NBA `postponedStatus` is not a postponement flag: it is `A` for every game in so
 2021-22, 2023-24) and `N` in the others. A game counts as postponed only if it is `P`/`Y` or its status text says
 PPD, Postponed or Cancelled.
 
+`stats.nba.com` refuses connections from cloud servers, including GitHub's Actions runners. The parsed
+Raptors home games are therefore also committed as `data/reference/nba_raptors_home_games.csv` (558 games,
+2013-14 to 2026-27, rewritten by every local run that reaches the API). The monthly refresh uses this copy only
+when the live fetch fails. A season's full schedule is published in advance, so the copy covers the season in
+progress. When the copy is used, its games dated before today count as played (`final`). A game postponed after
+the last local run would be missed until the next one.
+
 Result: 2,075 home games at the two venues from 2014-01-04 to 2027-04-07: Blue Jays 950, Maple Leafs 567,
 Raptors 558. Of these, 50 are future games with `status = scheduled` (a schedule is known in advance, so
 forecasts may use it; the causal analysis uses only `final` games). Games in 2020-21 (Leafs, the remaining

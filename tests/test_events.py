@@ -286,3 +286,50 @@ def test_cache_used_when_refresh_fails(tmp_path, caplog):
     assert "using cached copy" in caplog.text
     with pytest.raises(ConnectionError):
         _cached_json(tmp_path / "missing.json", blocked, dt.datetime(2027, 7, 1))
+
+
+def test_nba_snapshot_round_trips(nba, tmp_path):
+    from src.ingest.events import read_nba_snapshot, write_nba_snapshot
+
+    path = tmp_path / "nba.csv"
+    write_nba_snapshot({"2019-20": nba}, path)
+    back = read_nba_snapshot("2019-20", path)
+    pd.testing.assert_frame_equal(back.reset_index(drop=True), nba.reset_index(drop=True))
+    assert read_nba_snapshot("2030-31", path).empty
+
+
+def test_nba_games_falls_back_to_snapshot_only_when_fetch_fails(nba, tmp_path, monkeypatch):
+    from src.ingest import events
+
+    path = tmp_path / "nba.csv"
+    events.write_nba_snapshot({"2019-20": nba}, path)
+    monkeypatch.setattr(events, "NBA_SNAPSHOT", path)
+
+    def blocked(season):
+        raise ConnectionError("stats.nba.com timed out")
+
+    monkeypatch.setattr(events, "fetch_nba", blocked)
+    out, live = events.nba_games("2019-20")
+    assert not live and len(out) == len(nba)
+    with pytest.raises(ConnectionError):
+        events.nba_games("2030-31")  # not in the snapshot: fail loudly
+
+    payload = {"leagueSchedule": {"gameDates": []}}
+    monkeypatch.setattr(events, "fetch_nba", lambda season: payload)
+    out, live = events.nba_games("2019-20")
+    assert live and out.empty  # live data wins over the snapshot
+
+
+def test_snapshot_games_already_played_count_as_final(nba, tmp_path, monkeypatch):
+    from src.ingest import events
+
+    snap = nba.copy()
+    snap["status"] = "scheduled"
+    snap.loc[snap.index[-1], "event_start"] = pd.Timestamp("2099-01-01", tz="UTC")
+    path = tmp_path / "nba.csv"
+    events.write_nba_snapshot({"2019-20": snap}, path)
+    monkeypatch.setattr(events, "NBA_SNAPSHOT", path)
+    monkeypatch.setattr(events, "fetch_nba", lambda s: (_ for _ in ()).throw(OSError("blocked")))
+    out, _ = events.nba_games("2019-20")
+    assert (out["status"].iloc[:-1] == "final").all()
+    assert out["status"].iloc[-1] == "scheduled"

@@ -47,6 +47,11 @@ VENUE_ALIASES: dict[str, str] = {
 NHL_URL = "https://api-web.nhle.com/v1/club-schedule-season/TOR/{season}"
 BLUE_JAYS_ID = 141
 NBA_IMPUTED_START = dt.time(19, 30)
+# Parsed Raptors home games, committed to the repo. stats.nba.com refuses connections from
+# cloud servers such as GitHub's runners, so the monthly refresh falls back to this copy when the
+# live fetch fails. Each local run with a working connection rewrites it. A season's full
+# schedule is published in advance, so the copy covers the season in progress too.
+NBA_SNAPSHOT = config.ROOT / "data" / "reference" / "nba_raptors_home_games.csv"
 
 _NHL_TYPES = {2: "regular", 3: "playoff"}
 _MLB_TYPES = {"R": "regular", "F": "playoff", "D": "playoff", "L": "playoff", "W": "playoff"}
@@ -272,6 +277,39 @@ def fetch_nba(season: str, retries: int = 3) -> dict:
     return _cached_json(config.DATA_RAW / "events" / f"nba_{season}.json", get, complete)
 
 
+def write_nba_snapshot(seasons: dict[str, pd.DataFrame], path: Path | None = None) -> None:
+    """Save parsed NBA games per season (``parse_nba`` output) as one CSV."""
+    path = path or NBA_SNAPSHOT
+    frames = [df.assign(season=season) for season, df in seasons.items() if not df.empty]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pd.concat(frames, ignore_index=True).to_csv(path, index=False)
+
+
+def read_nba_snapshot(season: str, path: Path | None = None) -> pd.DataFrame:
+    """The snapshot rows for one season, in ``parse_nba``'s format (empty if absent)."""
+    snap = pd.read_csv(path or NBA_SNAPSHOT, dtype={"game_id": str})
+    rows = snap[snap["season"] == season].drop(columns="season")
+    return _frame(rows.to_dict("records"))
+
+
+def nba_games(season: str) -> tuple[pd.DataFrame, bool]:
+    """Raptors home games for a season, and whether they came from the live source.
+
+    Falls back to the committed snapshot only when the live fetch fails; a season the
+    snapshot does not have re-raises the original error."""
+    try:
+        return parse_nba(fetch_nba(season)), True
+    except Exception as exc:
+        rows = read_nba_snapshot(season) if NBA_SNAPSHOT.exists() else pd.DataFrame()
+        if rows.empty:
+            raise
+        log.warning("NBA %s unavailable (%s); using the committed snapshot", season, exc)
+        # games scheduled when the snapshot was taken and now in the past have been played
+        played = rows["event_start"] < pd.Timestamp.now(tz="UTC")
+        rows.loc[played, "status"] = "final"
+        return rows, False
+
+
 # --- pipeline ------------------------------------------------------------------------
 
 
@@ -286,11 +324,16 @@ def main() -> None:
     today = dt.date.today()
     first = pd.Timestamp(config.EDA_START_DATE).year
     parsed: list[tuple[str, pd.DataFrame]] = []
+    nba: dict[str, pd.DataFrame] = {}
+    all_live = True
     for y in _seasons(first, today):
-        parsed.append((f"{y}-{(y + 1) % 100:02d}", parse_nhl(fetch_nhl(f"{y}{y + 1}"))))
-        parsed.append(
-            (f"{y}-{(y + 1) % 100:02d}", parse_nba(fetch_nba(f"{y}-{(y + 1) % 100:02d}")))
-        )
+        season = f"{y}-{(y + 1) % 100:02d}"
+        parsed.append((season, parse_nhl(fetch_nhl(f"{y}{y + 1}"))))
+        nba[season], live = nba_games(season)
+        all_live &= live
+        parsed.append((season, nba[season]))
+    if all_live:
+        write_nba_snapshot(nba)
     for y in range(first, today.year + 1):
         parsed.append((str(y), parse_mlb(fetch_mlb(y))))
 

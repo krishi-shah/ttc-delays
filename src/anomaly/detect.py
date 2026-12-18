@@ -11,6 +11,7 @@ on each station's weekly series.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 
 import numpy as np
@@ -136,6 +137,18 @@ def plot_station(flagged: pd.DataFrame, station: str):
     return fig
 
 
+def spike_summary(flagged: pd.DataFrame) -> dict:
+    """Counts behind the spike rule: station-weeks with a baseline, and how many were flagged."""
+    based = flagged[flagged["threshold"].notna()]
+    n, k = int(len(based)), int(based["is_spike"].sum())
+    return {
+        "weeks_with_baseline": n,
+        "spike_weeks": k,
+        "spike_share": k / n if n else 0.0,
+        "stations": int(based.loc[based["is_spike"], "station"].nunique()),
+    }
+
+
 def main(argv: list[str] | None = None) -> pd.DataFrame:
     argparse.ArgumentParser(description=__doc__).parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -154,15 +167,18 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     figures.mkdir(parents=True, exist_ok=True)
     top.to_csv(metrics / "anomalies.csv", index=False)
     shifts.to_csv(metrics / "level_shifts.csv", index=False)
+    summary = spike_summary(flagged)
+    (metrics / "anomaly_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     for station in top["station"].drop_duplicates().head(3):
         fig = plot_station(flagged, station)
         slug = station.lower().replace(" ", "_")
         fig.savefig(figures / f"anomaly_{slug}.png", bbox_inches="tight")
         fig.clf()
     log.info(
-        "%d spike weeks flagged (%d stations); %d level shifts; top 5:\n%s",
-        len(spikes),
-        spikes["station"].nunique(),
+        "%d of %d station-weeks flagged (%d stations); %d level shifts; top 5:\n%s",
+        summary["spike_weeks"],
+        summary["weeks_with_baseline"],
+        summary["stations"],
         len(shifts),
         top.head(5)[["station", "week_start", "minutes", "threshold"]].to_string(index=False),
     )

@@ -1,0 +1,34 @@
+# Dashboard theme. Colours follow the chart palette in src/app/data.py.
+
+[theme]
+base = "light"
+primaryColor = "#1f6fd1"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f6f9"
+textColor = "#191919"
+linkColor = "#1f6fd1"
+borderColor = "#e3e6eb"
+dataframeBorderColor = "#e7e7e7"
+dataframeHeaderBackgroundColor = "#f4f6f9"
+showWidgetBorder = true
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+headingFontSizes = ["2.1rem", "1.45rem", "1.15rem"]
+baseFontSize = 15
+baseRadius = "0.6rem"
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+
+[theme.sidebar]
+backgroundColor = "#0f1f33"
+secondaryBackgroundColor = "#17304d"
+textColor = "#e8edf3"
+borderColor = "#24405f"
+linkColor = "#8cc0ff"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

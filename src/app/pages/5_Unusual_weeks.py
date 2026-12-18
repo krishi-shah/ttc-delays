@@ -10,29 +10,40 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.app.data import ACTUAL_COLOR, FORECAST_COLOR, load, station_title
+from src.app.ui import chart, page_header
 
-st.title("Unusual weeks")
-st.write(
+page_header(
+    "Unusual weeks",
     "A station-week is flagged when its delay minutes exceed the median of the previous 26 "
     "weeks by more than 3 robust standard deviations. The biggest spikes were checked "
-    "against news reports."
+    "against news reports.",
+    eyebrow="Explore",
 )
 
 anom = load("anomalies.csv")
 ctx = load("anomaly_context.csv")
-top = anom.head(len(ctx)).merge(ctx, on=["station", "week_start"], how="left")
+top = anom.head(5).merge(ctx, on=["station", "week_start"], how="left")
 st.header("The biggest spikes, and what caused them")
 for row in top.itertuples():
     with st.container(border=True):
-        st.markdown(
-            f"**{station_title(row.station)}, week of {row.week_start}**: "
-            f"{row.minutes:,} delay minutes (usual level {row.baseline_median:.0f})"
+        c1, c2 = st.columns([3, 1])
+        c1.markdown(f"**{station_title(row.station)}** · week of {row.week_start}")
+        c2.markdown(
+            f"<div style='text-align:right'><b>{row.minutes:,}</b> min "
+            f"<span class='ttc-muted'>(usual {row.baseline_median:.0f})</span></div>",
+            unsafe_allow_html=True,
         )
         if isinstance(row.what_happened, str):
-            status = "Matched" if row.status == "Matched" else "Not independently confirmed"
-            link = f" · [source]({row.source})" if isinstance(row.source, str) else ""
             st.write(row.what_happened)
-            st.caption(f"{status}{link}")
+            link = f" · [source]({row.source})" if isinstance(row.source, str) else ""
+            if row.status == "Matched":
+                st.badge("Matched to a documented event", icon=":material/check:", color="green")
+            else:
+                st.badge("Not independently confirmed", color="gray")
+            if link:
+                st.caption(link.removeprefix(" · "))
+        else:
+            st.badge("Not yet checked", color="orange")
 
 st.header("Explore a station")
 sw = load("station_weekly.parquet")
@@ -67,14 +78,7 @@ fig.add_trace(
         name="Flagged week",
     )  # fmt: skip
 )
-fig.update_layout(
-    hovermode="x unified",
-    yaxis_title="Delay minutes per week",
-    legend=dict(orientation="h", y=-0.15),
-    margin=dict(l=10, r=10, t=10, b=10),
-    height=380,
-)
-st.plotly_chart(fig, width="stretch")
+chart(fig, height=380, hovermode="x unified", yaxis_title="Delay minutes per week")
 st.caption(
     f"{station_title(station)}: {len(spikes)} flagged weeks out of {len(s)}. The threshold is "
     "blank for the first weeks, while there is not yet enough history to judge."
@@ -83,7 +87,7 @@ st.caption(
 shifts = load("level_shifts.csv")
 mine = shifts[shifts["station"] == station]
 if len(mine):
-    st.markdown("**Lasting level shifts at this station**")
+    st.subheader("Lasting level shifts at this station")
     st.dataframe(
         pd.DataFrame(
             {

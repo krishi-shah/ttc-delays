@@ -10,8 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.app.data import ACTUAL_COLOR, FORECAST_COLOR, LINE_NAMES, image, load
-
-st.title("Next week")
+from src.app.ui import chart, page_header
 
 fc = load("forecast_next_week.parquet")
 risk = load("risk_next_week.parquet")
@@ -20,19 +19,35 @@ key = load("key_results.json")
 r = key["risk"]
 thr = f"{r['threshold_min']:g}"
 start, end = fc["timestamp"].min(), fc["timestamp"].max()
-st.caption(
-    f"Forecast for {start:%a %d %b %Y} to {end:%a %d %b %Y}: the week after the latest "
-    f"published delay data ({key['data']['last_date']}). The models use only information "
-    "available in advance: past delays, the calendar, the game schedule and typical weather "
-    "for the time of year."
+page_header(
+    "Next week",
+    f"Forecast for {start:%a %d %b} to {end:%a %d %b %Y}, the week after the latest published "
+    f"delay data ({key['data']['last_date']}). The models use only what is known in advance: "
+    "past delays, the calendar, the game schedule and typical weather for the time of year.",
+    eyebrow="Forecasts",
 )
 lines = [ln for ln in LINE_NAMES if ln in set(fc["line"])]
-line = st.radio("Line", lines, format_func=LINE_NAMES.get, horizontal=True)
+line = st.segmented_control("Line", lines, format_func=LINE_NAMES.get, default=lines[0])
+line = line or lines[0]
+
+rk_line = risk[risk["line"] == line]
+f_line = fc[fc["line"] == line]
+peak = rk_line.loc[rk_line["p_major"].idxmax()]
+m1, m2, m3 = st.columns(3)
+m1.metric("Expected delay minutes next week", f"{f_line['yhat'].sum():,.0f}", border=True)
+m2.metric(
+    "Riskiest hour",
+    f"{peak['timestamp']:%a %H:00}",
+    f"{peak['p_major']:.0%} chance of {thr}+ minutes",
+    delta_color="off",
+    border=True,
+)
+m3.metric("Hours above 10% risk", int((rk_line["p_major"] > 0.10).sum()), border=True)
 
 tab_risk, tab_minutes = st.tabs([f"Risk of a {thr}+ minute delay", "Expected delay minutes"])
 
 with tab_risk:
-    rk = risk[risk["line"] == line].sort_values("timestamp")
+    rk = rk_line.sort_values("timestamp")
     res = load("risk_results.csv")
     base = float(
         res.loc[(res["line"] == line) & (res["model"] == "hist_rate"), "base_rate"].iloc[0]
@@ -47,15 +62,21 @@ with tab_risk:
             hovertemplate="%{x|%a %d %b %H:00}: %{y:.0%}<extra></extra>",
         )
     )
-    fig.add_hline(y=base, line=dict(color=ACTUAL_COLOR, width=1, dash="dot"))
-    fig.update_layout(
+    fig.add_hline(
+        y=base,
+        line=dict(color=ACTUAL_COLOR, width=1, dash="dot"),
+        annotation_text=f"usual rate {base:.1%}",
+        annotation_position="top right",
+        annotation_font=dict(color=ACTUAL_COLOR, size=11),
+    )
+    chart(
+        fig,
+        height=380,
         yaxis_title=f"Chance of {thr}+ delay minutes in the hour",
         yaxis_tickformat=".0%",
         showlegend=False,
-        margin=dict(l=10, r=10, t=10, b=10),
-        height=380,
+        margin=dict(t=16),
     )
-    st.plotly_chart(fig, width="stretch")
     st.caption(
         f"Dotted line: how often an hour on {LINE_NAMES[line]} had {thr}+ delay minutes in "
         f"the backtest weeks ({base:.1%})."
@@ -63,19 +84,27 @@ with tab_risk:
     top = rk.nlargest(8, "p_major").sort_values("timestamp")
     c1, c2 = st.columns([2, 3])
     with c1:
-        st.markdown("**Riskiest hours this week**")
+        st.subheader("Riskiest hours this week")
         st.dataframe(
             pd.DataFrame(
                 {
                     "Hour": top["timestamp"].dt.strftime("%a %d %b, %H:00"),
-                    "Chance": top["p_major"].map("{:.0%}".format),
+                    "Chance": top["p_major"] * 100,
                 }
             ),
             hide_index=True,
             width="stretch",
+            column_config={
+                "Chance": st.column_config.ProgressColumn(
+                    f"Chance of {thr}+ min",
+                    format="%.0f%%",
+                    min_value=0,
+                    max_value=max(50.0, float(top["p_major"].max() * 100)),
+                )
+            },
         )
     with c2:
-        st.markdown("**How good is the risk model?**")
+        st.subheader("How good is the risk model?")
         tab = res[res["line"] == line].assign(
             Model=lambda d: d["model"].map(
                 {"hist_rate": "Weekday-and-hour rate", "lightgbm_risk": "LightGBM risk model"}
@@ -117,7 +146,7 @@ with tab_risk:
         )
 
 with tab_minutes:
-    f = fc[fc["line"] == line]
+    f = f_line
     a = actual[actual["line"] == line]
     fig = go.Figure()
     fig.add_trace(
@@ -152,14 +181,7 @@ with tab_minutes:
             name="Last week, actual",
         )  # fmt: skip
     )
-    fig.update_layout(
-        hovermode="x unified",
-        yaxis_title="Delay minutes per hour",
-        legend=dict(orientation="h", y=-0.15),
-        margin=dict(l=10, r=10, t=10, b=10),
-        height=420,
-    )
-    st.plotly_chart(fig, width="stretch")
+    chart(fig, height=420, hovermode="x unified", yaxis_title="Delay minutes per hour")
 
     res = load("forecast_results.csv")
     obs = load("forecast_results_observed_weather.csv")
@@ -168,7 +190,7 @@ with tab_minutes:
     tab = res[res["line"] == line].assign(model=lambda d: d["model"].map(labels))
     tab = tab.rename(columns={"model": "Model", "mae": "MAE (minutes)", "rmse": "RMSE",
                               "mae_skill_vs_naive": "Skill vs last week"})  # fmt: skip
-    st.markdown("**How good is the minutes forecast?**")
+    st.subheader("How good is the minutes forecast?")
     st.dataframe(
         tab[["Model", "MAE (minutes)", "RMSE", "Skill vs last week"]].style.format(
             {"MAE (minutes)": "{:.2f}", "RMSE": "{:.2f}", "Skill vs last week": "{:+.1%}"},

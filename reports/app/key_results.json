@@ -114,7 +114,8 @@
     "n_significant": 0
   },
   "anomalies": {
-    "top_checked": 5,
+    "top_n": 5,
+    "checked": 5,
     "matched": 4,
     "level_shifts": 48
   }

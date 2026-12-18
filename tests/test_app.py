@@ -201,3 +201,37 @@ def test_load_sees_refreshed_file(tmp_path, monkeypatch):
     st = f.stat()
     os.utime(f, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
     assert data.load("headline.json")["last_date"] == "2026-12-31"
+
+
+def test_verdicts_follow_the_numbers():
+    import copy
+
+    from src.app.data import findings, verdicts
+
+    v = verdicts(KEY)
+    assert list(v) == list(findings(KEY))
+    assert v["Forecasting"] == ("No better than a simple average", "gray")
+    assert v["Major-delay risk"] == ("Beats the usual rate", "green")  # fixture's model wins
+    assert v["Game nights"] == ("No clear effect", "gray")
+    assert v["Snowstorms"] == ("Not statistically clear", "gray")
+    assert v["Unusual weeks"] == ("4 of 5 matched", "blue")
+
+    k = copy.deepcopy(KEY)
+    k["forecast"].update(lightgbm_skill_vs_naive=0.30, folds_lightgbm_beats_hist_mean=10)
+    k["risk"]["brier_skill"] = -0.004
+    k["game_nights"].update(ci_low=0.01, ci_high=0.05)
+    k["snow"]["n_significant"] = 2
+    v = verdicts(k)
+    assert v["Forecasting"] == ("Beats both baselines", "green")
+    assert v["Major-delay risk"] == ("No better than the usual rate", "gray")
+    assert v["Game nights"] == ("Clear effect", "green")
+    assert v["Snowstorms"] == ("2 lines clear", "green")
+
+
+def test_committed_bundle_matches_the_app():
+    """The app reads reports/app/key_results.json; it must have every key the app uses."""
+    from src.app.data import findings, verdicts
+
+    k = json.loads((config.APP_DATA / "key_results.json").read_text(encoding="utf-8"))
+    assert findings(k) and verdicts(k)
+    assert k == json.loads((config.REPORTS / "key_results.json").read_text(encoding="utf-8"))
