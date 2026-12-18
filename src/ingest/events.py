@@ -138,7 +138,7 @@ def _nba_postponed(g: dict) -> bool:
 
 
 def parse_nba(payload: dict) -> pd.DataFrame:
-    """Raptors home regular-season, play-in and playoff games from a ``ScheduleLeagueV2`` payload."""
+    """Raptors home regular-season, play-in and playoff games from ``ScheduleLeagueV2``."""
     rows = []
     for day in payload["leagueSchedule"]["gameDates"]:
         for g in day["games"]:
