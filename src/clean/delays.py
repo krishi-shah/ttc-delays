@@ -207,6 +207,19 @@ def _normalize_direction(s: pd.Series) -> pd.Series:
     return text.str.replace(_DIRECTION_RE, r"\1", regex=True)
 
 
+def _fix_text(v: object) -> object:
+    """Repair double-encoded UTF-8 (an en dash stored as "\u00e2\x80\x93"); tidy dashes/spaces."""
+    if not isinstance(v, str):
+        return v
+    if any(ch in v for ch in "\u00e2\u00c3\u00c2"):
+        try:
+            v = v.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    v = v.replace("\u2013", "-").replace("\u2014", "-").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", v).strip()
+
+
 def load_cause_codes(paths: list[Path]) -> pd.DataFrame:
     """Merge cause-code lookups into ``[code, cause_desc]`` (uppercased, one row per code).
 
@@ -230,7 +243,7 @@ def load_cause_codes(paths: list[Path]) -> pd.DataFrame:
         )
     codes = pd.concat(frames, ignore_index=True)
     codes["code"] = _as_text(codes["code"], upper=True)
-    codes["cause_desc"] = _as_text(codes["cause_desc"], upper=True)
+    codes["cause_desc"] = _as_text(codes["cause_desc"].map(_fix_text), upper=True)
     codes = codes.dropna(subset=["code"]).drop_duplicates("code", keep="last")
     return codes.sort_values("code").reset_index(drop=True)
 

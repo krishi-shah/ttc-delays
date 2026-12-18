@@ -270,3 +270,16 @@ def test_clean_real_raw_sample(sample_dir):
     assert log["bad_min_delay"] == 0
     assert df["timestamp"].dt.year.nunique() >= 12
     assert set(df["line"]) <= {"YU", "BD", "SHP", "SRT", "MULTI", "OTHER"}
+
+
+def test_load_cause_codes_repairs_double_encoded_dash(tmp_path):
+    # Real bytes from the portal's Code Descriptions.csv: an en dash UTF-8-encoded twice.
+    p = tmp_path / "code-descriptions__2025-04-07.csv"
+    p.write_bytes(
+        b"_id,CODE,DESCRIPTION\r\n"
+        b"1,MUFS,FIRE/SMOKE PLAN B \xc3\xa2\xc2\x80\xc2\x93 SOURCE EXTERNAL TO TTC\r\n"
+        b"2,EUAC,AIR CONDITIONING\r\n"
+    )
+    codes = load_cause_codes([p]).set_index("code")["cause_desc"]
+    assert codes["MUFS"] == "FIRE/SMOKE PLAN B - SOURCE EXTERNAL TO TTC"
+    assert codes["EUAC"] == "AIR CONDITIONING"
