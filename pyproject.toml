@@ -41,6 +41,10 @@ extend-exclude = ["*.md", "docs"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.per-file-ignores]
+# The first cell puts the repo root on sys.path before importing project modules.
+"notebooks/*.ipynb" = ["E402"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [

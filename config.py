@@ -153,8 +153,15 @@ HORIZON_H = 168
 N_FOLDS = 13
 FOLD_STEP_DAYS = 28
 PROPHET_MAX_TRAIN_WEEKS = 104
-COVID_EXCLUDE = ("2020-03-15", "2021-12-31")  # provisional; confirmed in Phase 2
-FORECAST_LINES = ("YU", "BD", "SHP")  # provisional; confirmed in Phase 2
+COVID_EXCLUDE = (
+    "2020-03-15",
+    "2021-12-31",
+)  # excluded from forecast training (Phase 2: reports/metrics/eda_summary.json)
+FORECAST_LINES = (
+    "YU",
+    "BD",
+    "SHP",
+)  # >=11 of last 12 months active, >=24 months history; SRT closed 2023-07
 ARENA_LINES = ("YU",)
 
 # --- Anomaly detection ---------------------------------------------------------

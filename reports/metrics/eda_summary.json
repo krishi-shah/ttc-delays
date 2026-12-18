@@ -1,0 +1,375 @@
+{
+  "data": {
+    "subway_incidents": 272777,
+    "subway_delay_minutes": 692599,
+    "first_timestamp": "2014-01-01 00:21:00-05:00",
+    "last_timestamp": "2026-10-31 23:54:00-04:00"
+  },
+  "by_year": [
+    {
+      "year": 2014,
+      "minutes": 41169,
+      "incidents": 20413
+    },
+    {
+      "year": 2015,
+      "minutes": 35496,
+      "incidents": 21466
+    },
+    {
+      "year": 2016,
+      "minutes": 38275,
+      "incidents": 21157
+    },
+    {
+      "year": 2017,
+      "minutes": 36576,
+      "incidents": 18879
+    },
+    {
+      "year": 2018,
+      "minutes": 48267,
+      "incidents": 20724
+    },
+    {
+      "year": 2019,
+      "minutes": 45493,
+      "incidents": 19142
+    },
+    {
+      "year": 2020,
+      "minutes": 46518,
+      "incidents": 14759
+    },
+    {
+      "year": 2021,
+      "minutes": 53480,
+      "incidents": 16348
+    },
+    {
+      "year": 2022,
+      "minutes": 73094,
+      "incidents": 19881
+    },
+    {
+      "year": 2023,
+      "minutes": 68146,
+      "incidents": 22943
+    },
+    {
+      "year": 2024,
+      "minutes": 74266,
+      "incidents": 26449
+    },
+    {
+      "year": 2025,
+      "minutes": 70755,
+      "incidents": 25680
+    },
+    {
+      "year": 2026,
+      "minutes": 61064,
+      "incidents": 24936
+    }
+  ],
+  "peak_hour": {
+    "hour": 17,
+    "minutes": 43628
+  },
+  "top_stations": [
+    {
+      "station": "BLOOR YONGE",
+      "minutes": 33914,
+      "incidents": 14982
+    },
+    {
+      "station": "KENNEDY",
+      "minutes": 33901,
+      "incidents": 12937
+    },
+    {
+      "station": "ST GEORGE",
+      "minutes": 23540,
+      "incidents": 8422
+    },
+    {
+      "station": "EGLINTON",
+      "minutes": 22515,
+      "incidents": 7291
+    },
+    {
+      "station": "FINCH",
+      "minutes": 20339,
+      "incidents": 10571
+    },
+    {
+      "station": "KIPLING",
+      "minutes": 20208,
+      "incidents": 10519
+    },
+    {
+      "station": "SHEPPARD WEST",
+      "minutes": 17901,
+      "incidents": 5427
+    },
+    {
+      "station": "WILSON",
+      "minutes": 17081,
+      "incidents": 5793
+    },
+    {
+      "station": "SHEPPARD YONGE",
+      "minutes": 15129,
+      "incidents": 5439
+    },
+    {
+      "station": "MCCOWAN",
+      "minutes": 15037,
+      "incidents": 2133
+    },
+    {
+      "station": "SPADINA",
+      "minutes": 14654,
+      "incidents": 5495
+    },
+    {
+      "station": "WARDEN",
+      "minutes": 14622,
+      "incidents": 6009
+    },
+    {
+      "station": "VAUGHAN METROPOLITAN CENTRE",
+      "minutes": 14592,
+      "incidents": 5588
+    },
+    {
+      "station": "DAVISVILLE",
+      "minutes": 13661,
+      "incidents": 4120
+    },
+    {
+      "station": "VICTORIA PARK",
+      "minutes": 12918,
+      "incidents": 5121
+    }
+  ],
+  "top_causes": [
+    {
+      "cause_desc": "DISORDERLY PATRON",
+      "minutes": 66319,
+      "incidents": 23186
+    },
+    {
+      "cause_desc": "UNAUTHORIZED AT TRACK LEVEL",
+      "minutes": 39932,
+      "incidents": 4767
+    },
+    {
+      "cause_desc": "INJURED/ILL CUSTOMER ON TRAIN - TRANSPORTED",
+      "minutes": 38972,
+      "incidents": 5297
+    },
+    {
+      "cause_desc": "INJURED/ILL CUSTOMER ON TRAIN - MEDICAL AID REFUSED",
+      "minutes": 35564,
+      "incidents": 8080
+    },
+    {
+      "cause_desc": "PRIORITY ONE - TRAIN IN CONTACT WITH PERSON",
+      "minutes": 31212,
+      "incidents": 408
+    },
+    {
+      "cause_desc": "SECURITY OTHER",
+      "minutes": 30290,
+      "incidents": 12184
+    },
+    {
+      "cause_desc": "FIRE/SMOKE PLAN B - SOURCE TTC (TRACK LEVEL)",
+      "minutes": 25819,
+      "incidents": 1357
+    },
+    {
+      "cause_desc": "PAA - NO TROUBLE FOUND",
+      "minutes": 22426,
+      "incidents": 17222
+    },
+    {
+      "cause_desc": "OPTO (COMMUNICATIONS) TRAIN DOOR MONITORING",
+      "minutes": 19863,
+      "incidents": 6826
+    },
+    {
+      "cause_desc": "MISCELLANEOUS OTHER",
+      "minutes": 16151,
+      "incidents": 12740
+    },
+    {
+      "cause_desc": "ATC PROJECT",
+      "minutes": 15799,
+      "incidents": 3366
+    },
+    {
+      "cause_desc": "DOOR PROBLEMS RE:FAULTY EQUIPMENT",
+      "minutes": 14612,
+      "incidents": 3059
+    },
+    {
+      "cause_desc": "ASSUALT / PATRON INVOLVED",
+      "minutes": 14446,
+      "incidents": 4550
+    },
+    {
+      "cause_desc": "TRANSPORTATION OTHER",
+      "minutes": 13562,
+      "incidents": 3336
+    },
+    {
+      "cause_desc": "UNSANITARY VEHICLE",
+      "minutes": 12437,
+      "incidents": 2988
+    }
+  ],
+  "distribution": {
+    "zero_share": 0.653438523042632,
+    "positive_quantiles": {
+      "p50": 5.0,
+      "p90": 12.0,
+      "p99": 47.0,
+      "p99.9": 195.0
+    },
+    "max": 999,
+    "incidents_300_plus": 47
+  },
+  "snowstorm": {
+    "other": {
+      "days": 4655,
+      "mean_minutes": 146.12588614393127,
+      "median_minutes": 126.0
+    },
+    "snowstorm": {
+      "days": 32,
+      "mean_minutes": 386.96875,
+      "median_minutes": 196.0
+    },
+    "mean_ratio": 2.6481875334452583,
+    "median_ratio": 1.5555555555555556
+  },
+  "arena": {
+    "stations": [
+      "KING",
+      "ST ANDREW",
+      "UNION"
+    ],
+    "radius_km": 1.0,
+    "since": "2019-01-01",
+    "game": {
+      "nights": 1101,
+      "mean_minutes": 2.387829246139873,
+      "median_minutes": 0.0
+    },
+    "other": {
+      "nights": 1760,
+      "mean_minutes": 1.977840909090909,
+      "median_minutes": 0.0
+    },
+    "mean_ratio": 1.2072908569968908
+  },
+  "decisions": {
+    "covid": {
+      "decision": "exclude",
+      "window": [
+        "2020-03-15",
+        "2021-12-31"
+      ],
+      "reason": "During the window incidents per day fell 17% vs pre-COVID (51.1 -> 42.3) while minutes per incident rose 31% (2.47 -> 3.23) and the zero-delay share moved 63.9% -> 53.6%: a different regime (ridership and service levels), so it is excluded from forecast training and kept for EDA and the causal analysis.",
+      "periods": [
+        {
+          "period": "pre",
+          "first_date": "2019-01-01",
+          "last_date": "2020-03-14",
+          "days": 439,
+          "minutes_per_day": 126.49430523917995,
+          "incidents_per_day": 51.111617312072894,
+          "zero_share": 0.6390943934397005,
+          "minutes_per_incident": 2.474864069881451
+        },
+        {
+          "period": "covid",
+          "first_date": "2020-03-15",
+          "last_date": "2021-12-31",
+          "days": 657,
+          "minutes_per_day": 136.9254185692542,
+          "incidents_per_day": 42.33028919330289,
+          "zero_share": 0.5362985868900795,
+          "minutes_per_incident": 3.234691309194204
+        },
+        {
+          "period": "post",
+          "first_date": "2022-01-01",
+          "last_date": "2026-10-31",
+          "days": 1765,
+          "minutes_per_day": 196.78470254957506,
+          "incidents_per_day": 67.9257790368272,
+          "zero_share": 0.6339113680154143,
+          "minutes_per_incident": 2.8970547756674923
+        }
+      ]
+    },
+    "forecast_lines": {
+      "forecast_lines": [
+        "YU",
+        "BD",
+        "SHP"
+      ],
+      "dropped": [
+        "SRT"
+      ],
+      "rule": "delay minutes in >= 11 of the last 12 months and >= 24 months of history",
+      "table": [
+        {
+          "line": "BD",
+          "first_active_month": "2014-01",
+          "last_active_month": "2026-10",
+          "months_active_last12": 12,
+          "months_history": 154,
+          "eligible": true
+        },
+        {
+          "line": "SHP",
+          "first_active_month": "2014-01",
+          "last_active_month": "2026-10",
+          "months_active_last12": 12,
+          "months_history": 154,
+          "eligible": true
+        },
+        {
+          "line": "SRT",
+          "first_active_month": "2014-01",
+          "last_active_month": "2023-07",
+          "months_active_last12": 0,
+          "months_history": 154,
+          "eligible": false
+        },
+        {
+          "line": "YU",
+          "first_active_month": "2014-01",
+          "last_active_month": "2026-10",
+          "months_active_last12": 12,
+          "months_history": 154,
+          "eligible": true
+        }
+      ]
+    }
+  },
+  "figures": [
+    "reports/figures/eda_totals_by_time.png",
+    "reports/figures/eda_top_stations.png",
+    "reports/figures/eda_top_causes.png",
+    "reports/figures/eda_delay_distribution.png",
+    "reports/figures/eda_snowstorm_vs_other.png",
+    "reports/figures/eda_game_nights_vs_other.png",
+    "reports/figures/eda_covid_monthly.png",
+    "reports/figures/eda_line_history.png"
+  ]
+}
