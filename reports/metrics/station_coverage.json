@@ -1,0 +1,13 @@
+{
+  "coverage": 0.9839,
+  "target": 0.95,
+  "n_raw_names": 2245,
+  "n_unmatched_names": 1007,
+  "n_stations": 75,
+  "methods_by_minutes": {
+    "alias": 83407,
+    "exact": 597973,
+    "fuzzy": 85,
+    "none": 11134
+  }
+}

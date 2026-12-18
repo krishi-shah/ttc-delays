@@ -135,6 +135,32 @@ YU 25,702; BD 22,101; SHP 2,000; MULTI 653; OTHER 219; SRT 7.
 Lines 5 (Eglinton, `EC`, 2 rows) and 6 (Finch West, 1 combined row) are effectively absent from this package, so no
 new forecast lines are added.
 
+### GTFS and station matching (checked 2026-12-18)
+
+`opendata_ttc_schedules.zip` (refreshed 2026-12-11) holds the usual GTFS files. Subway stops are identified by
+route type, not by name: a stop is a subway stop if any trip on a `route_type = 1` route (Lines 1, 2, 4) visits it.
+That gives 148 platforms, grouped into 70 stations. Name-based filtering would not work: many bus stops are named
+"<street> - UNION STATION", and Lines 5 and 6 (route type 0) have their own "... STATION ... PLATFORM" stops.
+
+Naming quirks handled in `src/clean/stations.py`:
+
+* Bloor-Yonge is "Bloor" on the Line 1 platforms and "Yonge" on the Line 2 platforms; both map to `BLOOR YONGE`.
+* Renamed stations: Dundas is now `TMU`, Eglinton West is now `CEDARVALE`, Downsview is now `SHEPPARD WEST`.
+  The delay logs mostly use the old names, so aliases map old to new.
+* Line 3 (Scarborough RT) closed in July 2023 and is not in current GTFS. Its five stations (Lawrence East,
+  Ellesmere, Midland, Scarborough Centre, McCowan) use hand-entered approximate coordinates (`SRT_STATIONS`,
+  `source = manual` in `stations.parquet`). Kennedy comes from GTFS.
+
+Matching result for 2014 to 2026 subway delays (`reports/metrics/station_coverage.json`): **98.39% of delay minutes**
+mapped to one of 75 stations (target 95%). Of 2,245 distinct raw names, 1,007 stay unmatched. By minutes, they are
+mostly yards, hostlers and carhouses, whole-line entries ("BLOOR DANFORTH SUBWAY", "SRT LINE", "LINE 1") and
+multi-station descriptions ("ST CLAIR & BLOOR"). These are not single stations, so no alias is forced.
+All 33 fuzzy matches (`fuzz.ratio` at least 90) were checked by hand and are correct typo fixes. The full table
+is in `reports/station_map.csv`. Segments written "A TO B" are assigned to station A.
+
+Venue proximity: only Union (0.27 km), King (0.62 km) and St Andrew (0.65 km) are within 1 km of a venue, and only
+Union is within 0.5 km. 47 stations are more than 5 km away.
+
 ## Not yet verified
 
 Weather (ECCC), sports schedules (NHL, NBA, MLB) and GTFS contents are checked in later tasks and recorded here.

@@ -1,0 +1,46 @@
+stop_id,stop_name,stop_lat,stop_lon,is_subway
+14111,Finch Station - Southbound Platform,43.780147,-79.415692,True
+13860,Sheppard-Yonge Station - Southbound Platform,43.760348,-79.410691,True
+13798,Davisville Station - Southbound Platform,43.697048,-79.39689,True
+13799,St Clair Station - Southbound Platform,43.687449,-79.393089,True
+13864,Bloor Station - Southbound Platform,43.670049,-79.385389,True
+13810,TMU Station - Southbound Platform,43.655949,-79.380788,True
+13814,King Station - Southbound Platform,43.648449,-79.377688,True
+13815,Union Station - Northbound Platform Towards Vaughan Metropolitan Centre,43.645549,-79.381488,True
+13817,St Andrew Station - Northbound Platform,43.648249,-79.385088,True
+13829,St Clair West Station - Northbound Platform,43.685148,-79.41589,True
+13832,Cedarvale Station - Northbound Platform,43.700648,-79.436691,True
+13840,Wilson Station - Northbound Platform,43.735048,-79.450192,True
+13839,Wilson Station - Southbound Platform,43.733848,-79.449892,True
+13831,Cedarvale Station - Southbound Platform,43.699348,-79.436291,True
+13830,St Clair West Station - Southbound Platform,43.683948,-79.41539,True
+13818,St Andrew Station - Southbound Platform,43.647049,-79.384488,True
+13816,Union Station - Northbound Platform Towards Finch,43.645849,-79.379688,True
+13813,King Station - Northbound Platform,43.649649,-79.378088,True
+13809,TMU Station - Northbound Platform,43.657149,-79.381188,True
+13863,Bloor Station - Northbound Platform,43.671044,-79.385918,True
+13800,St Clair Station - Northbound Platform,43.688649,-79.393489,True
+13797,Davisville Station - Northbound Platform,43.698248,-79.39729,True
+13859,Sheppard-Yonge Station - Northbound Platform,43.761648,-79.410891,True
+14944,Finch Station - Subway Platform,43.780847,-79.415291,True
+13785,Kipling Station - Eastbound Platform,43.637648,-79.535694,True
+13769,Dundas West Station - Eastbound Platform,43.657449,-79.451091,True
+13760,Bathurst Station - Eastbound Platform,43.665949,-79.410589,True
+13756,Yonge Station - Eastbound Platform,43.670997,-79.385956,True
+13739,Coxwell Station - Eastbound Platform,43.684549,-79.321986,True
+14947,Kennedy Station - Subway Platform,43.732487,-79.263718,True
+13865,Kennedy Station - Westbound Platform,43.732149,-79.264785,True
+13740,Coxwell Station - Westbound Platform,43.684249,-79.323686,True
+13755,Yonge Station - Westbound Platform,43.671049,-79.386789,True
+13759,Bathurst Station - Westbound Platform,43.665649,-79.41229,True
+13770,Dundas West Station - Westbound Platform,43.657149,-79.452791,True
+14948,Kipling Station - Subway Platform,43.637392,-79.535892,True
+13862,Sheppard-Yonge Station - Eastbound Platform,43.761494,-79.410394,True
+13861,Sheppard-Yonge Station - Subway Platform,43.761648,-79.410091,True
+15662,Vaughan Metropolitan Centre Station - Subway Platform,43.794021,-79.527906,True
+15663,Vaughan Metropolitan Centre Station - Southbound Platform,43.794021,-79.527906,True
+247,Bay St at Front St West - Union Station,43.645849,-79.378935,False
+9609,Bushby Dr at McCowan Rd - McCowan Rt Station,43.774745,-79.251924,False
+16069,Cedarvale Station Eastbound Platform,43.69893,-79.435639,False
+13789,North York Centre Station - Southbound Platform,43.767347,-79.412492,True
+13790,North York Centre Station - Northbound Platform,43.768547,-79.412592,True
