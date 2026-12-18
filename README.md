@@ -88,8 +88,9 @@ make all       # data train causal anomaly bundle
 ```
 
 The dashboard reads only the small precomputed bundle in `reports/app/`, so `make app` works on a
-fresh clone with no downloads. `requirements.txt` lists just the dashboard's packages, for
-Streamlit Community Cloud.
+fresh clone with no downloads. `src/app/requirements.txt` lists just the dashboard's packages.
+Streamlit Community Cloud reads it before the root `uv.lock` because it sits next to the
+entrypoint.
 
 ## Limitations and next steps
 
