@@ -1,0 +1,93 @@
+{
+  "data": {
+    "incidents": 272777,
+    "delay_minutes": 692599,
+    "years_covered": 13,
+    "first_year": 2014,
+    "last_date": "2026-10-31"
+  },
+  "forecast": {
+    "lightgbm_skill_vs_naive": 0.22414824069924955,
+    "hist_mean_skill_vs_naive": 0.2287621540492697,
+    "mae": {
+      "seasonal_naive": 3.9204822954822953,
+      "hist_mean": 3.02362432065574,
+      "lightgbm": 3.0417130862573836
+    },
+    "n_folds": 13,
+    "folds_lightgbm_beats_naive": 13,
+    "folds_lightgbm_beats_hist_mean": 6,
+    "interval_coverage": 0.9273504273504274,
+    "interval_nominal": 0.8
+  },
+  "game_nights": {
+    "effect": 0.01629790233502484,
+    "ci_low": -0.020198898727896767,
+    "ci_high": 0.05279470339794645,
+    "placebo_p": 0.095,
+    "radius_km": 1.0,
+    "treated_stations": 3,
+    "baseline": 0.10370535769664943,
+    "pct_of_baseline": 0.15715583743221978,
+    "closest": {
+      "effect": 0.059503893960601476,
+      "ci_low": 0.04895470561075183,
+      "ci_high": 0.07005308231045111,
+      "placebo_p": 0.0,
+      "radius_km": 0.5,
+      "treated_stations": 1,
+      "baseline": 0.15205984146477616,
+      "pct_of_baseline": 0.39131892672915375
+    },
+    "placebo_draws": 200
+  },
+  "snow": {
+    "by_line": {
+      "YU": {
+        "effect": 97.56396669190009,
+        "ci_low": -48.08352149244375,
+        "ci_high": 243.21145487624392,
+        "p_value": 0.18921369981282044,
+        "storm_days": 31
+      },
+      "BD": {
+        "effect": 72.34443603330811,
+        "ci_low": -30.206217830328185,
+        "ci_high": 174.8950898969444,
+        "p_value": 0.16676973445650833,
+        "storm_days": 31
+      },
+      "SHP": {
+        "effect": 3.299772899318704,
+        "ci_low": -4.4921074994479975,
+        "ci_high": 11.091653298085404,
+        "p_value": 0.4065260631370401,
+        "storm_days": 31
+      },
+      "SRT": {
+        "effect": 62.90081799591006,
+        "ci_low": -29.479498731148084,
+        "ci_high": 155.2811347229682,
+        "p_value": 0.18203364708806125,
+        "storm_days": 23
+      }
+    },
+    "largest": {
+      "line": "YU",
+      "effect": 97.56396669190009,
+      "ci_low": -48.08352149244375,
+      "ci_high": 243.21145487624392,
+      "p_value": 0.18921369981282044,
+      "storm_days": 31
+    },
+    "smallest": {
+      "line": "SHP",
+      "effect": 3.299772899318704,
+      "ci_low": -4.4921074994479975,
+      "ci_high": 11.091653298085404,
+      "p_value": 0.4065260631370401,
+      "storm_days": 31
+    },
+    "n_significant": 0
+  }
+}
