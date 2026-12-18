@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 import config
+from src.features.build import LAG_COLS
 
 TZ = config.TZ
 TARGET = "delay_minutes"
@@ -64,6 +65,12 @@ def split(panel: pd.DataFrame, origin: pd.Timestamp) -> tuple[pd.DataFrame, pd.D
     ts = panel["timestamp"]
     train = panel[(ts < origin) & ~in_covid_window(ts)]
     test = panel[(ts >= origin) & (ts < _week_end(origin))]
+    # On a 169-hour (fall-back) week, the last hour's 168 h lags would read the test week itself.
+    reach = test["timestamp"] >= origin + pd.Timedelta(hours=config.HORIZON_H)
+    lag_cols = [c for c in LAG_COLS if c in test.columns]
+    if reach.any() and lag_cols:
+        test = test.copy()
+        test.loc[reach, lag_cols] = np.nan
     return train, test
 
 

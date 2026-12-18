@@ -134,3 +134,17 @@ def test_summarize_has_overall_row(fake_preds):
     assert s.loc[("lgbm", "YU"), "mae_skill_vs_naive"] == pytest.approx(0.5)
     assert s.loc[("seasonal_naive", "ALL"), "mae_skill_vs_naive"] == 0.0
     assert s.loc[("lgbm", "ALL"), "n_folds"] == 2
+
+
+def test_split_masks_lags_that_reach_into_the_test_week():
+    from src.features.build import LAG_COLS, add_lags
+
+    ts = pd.date_range("2025-09-01", "2025-11-30 23:00", freq="h", tz=TZ)
+    panel = add_lags(pd.DataFrame({"line": "YU", "timestamp": ts, "delay_minutes": 1}))
+    origin = pd.Timestamp("2025-10-27", tz=TZ)  # week contains the 2025-11-02 fall-back
+    _, te = split(panel, origin)
+    assert len(te) == 169
+    late = te["timestamp"] >= origin + pd.Timedelta(hours=168)
+    assert late.sum() == 1
+    assert te.loc[late, LAG_COLS].isna().all().all()
+    assert te.loc[~late, LAG_COLS].notna().all().all()
