@@ -11,6 +11,8 @@ SmartTransit repo. They are descriptive: charts of what happened. This project l
 leave out: **forecasts scored against baselines, causal estimates with placebo tests, and
 anomaly detection checked against the public record.**
 
+**Live dashboard:** https://ttc-delays.streamlit.app
+
 ![Dashboard overview](reports/figures/dashboard.png)
 
 ## Key results
