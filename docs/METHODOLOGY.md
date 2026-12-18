@@ -189,7 +189,8 @@ fixed effect per matched set, with standard errors clustered by matched set. The
 **Limitations.**
 * Snowfall is measured at Pearson, not along each line.
 * "Storm" is a daily threshold, not a measure of timing or intensity.
-* The ECCC snowfall series has gaps, filled from nearby stations.
+* Pearson is the only nearby ECCC station that reports daily snowfall, so there is no
+  second source to check it against.
 
 ## Anomalies
 
@@ -200,7 +201,7 @@ station (Monday-start weeks, zero-filled).
 plus 3 × MAD. The current week is never in its own baseline. The MAD is scaled by 1.4826,
 so 3 means about three robust standard deviations, and floored at 5 minutes, so a quiet
 station does not flag every week with any delay. Delay minutes are very heavy-tailed, so the
-rule still flags 3,467 of about 50,000 station-weeks. The ranked list in
+rule still flags 3,467 of the 48,300 station-weeks that have a full baseline (7.2%). The ranked list in
 `reports/metrics/anomalies.csv` (top 50 by minutes above threshold) is the useful output,
 not the raw count.
 
@@ -218,6 +219,7 @@ weekly series give 48 shifts in `reports/metrics/level_shifts.csv`.
 | Kennedy, 2015-03-02 | 748 | A 389-minute "force majeure: weather or major event" incident on 2015-03-04. Pearson recorded 5 cm that week. **Not independently confirmed**; the delay log's own cause code is the only source found. |
 
 The level shifts also line up with known events. The Line 1 extension to Vaughan opened on
-2017-12-17, and new change points appear at Vaughan Metropolitan Centre, Finch West and
-Pioneer Village in the week of 2017-12-04, within two weeks. 25 of the 48 shifts fall in
+2017-12-17, and five of its six new stations (Downsview Park, Finch West, Pioneer Village,
+Highway 407, Vaughan Metropolitan Centre) get a change point in the week of 2017-12-04,
+within two weeks of the opening. 25 of the 48 shifts fall in
 2021–22, matching the post-COVID rise in delay minutes found in the EDA.
