@@ -218,3 +218,47 @@ def test_nba_postponed_status_text_dropped():
         "awayTeam": {"teamTricode": "BOS"},
     }
     assert parse_nba({"leagueSchedule": {"gameDates": [{"games": [game]}]}}).empty
+
+
+def test_cache_saved_mid_season_refetched_after_season_ends(tmp_path):
+    import datetime as dt
+    import json
+    import os
+
+    from src.ingest.events import _cached_json
+
+    dest = tmp_path / "nhl_20262027.json"
+    dest.write_text(json.dumps({"v": "old"}))
+    saved = dt.datetime(2026, 12, 18).timestamp()
+    os.utime(dest, (saved, saved))
+    season_over = dt.datetime(2027, 7, 1)
+    fetched = []
+
+    def fetch():
+        fetched.append(1)
+        return {"v": "new"}
+
+    # Re-run in August 2027: the file predates the end of the season -> refetch.
+    got = _cached_json(dest, fetch, season_over, now=dt.datetime(2027, 8, 1))
+    assert got == {"v": "new"} and fetched == [1]
+    # Saved after the season ended -> cached forever.
+    after = dt.datetime(2027, 8, 1).timestamp()
+    os.utime(dest, (after, after))
+    assert _cached_json(dest, fetch, season_over, now=dt.datetime(2030, 1, 1)) == {"v": "new"}
+    assert fetched == [1]
+
+
+def test_cache_mid_season_fresh_within_a_day(tmp_path):
+    import datetime as dt
+    import json
+    import os
+
+    from src.ingest.events import _cached_json
+
+    dest = tmp_path / "mlb_2027.json"
+    dest.write_text(json.dumps([1]))
+    saved = dt.datetime(2027, 5, 1, 8).timestamp()
+    os.utime(dest, (saved, saved))
+    end = dt.datetime(2027, 12, 1)
+    assert _cached_json(dest, lambda: [2], end, now=dt.datetime(2027, 5, 1, 20)) == [1]
+    assert _cached_json(dest, lambda: [2], end, now=dt.datetime(2027, 5, 3)) == [2]

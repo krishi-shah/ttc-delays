@@ -191,11 +191,19 @@ def finalize(df: pd.DataFrame) -> pd.DataFrame:
 # --- fetching ------------------------------------------------------------------------
 
 
-def _cached_json(dest: Path, fetch: Callable[[], object], current: bool) -> object:
-    """Return cached JSON, refetching if missing or (for an ongoing season) over a day old."""
+def _cached_json(
+    dest: Path,
+    fetch: Callable[[], object],
+    complete_after: dt.datetime,
+    now: dt.datetime | None = None,
+) -> object:
+    """Return cached JSON unless it is missing, or was saved before the season was complete
+    (``complete_after``) and is over a day old. A file saved mid-season is therefore refreshed
+    once more after the season ends, so late games and playoffs are never frozen as scheduled."""
     if dest.exists():
-        age = time.time() - dest.stat().st_mtime
-        if not current or age < 86_400:
+        now = now or dt.datetime.now()
+        saved = dt.datetime.fromtimestamp(dest.stat().st_mtime)
+        if saved >= complete_after or now - saved < dt.timedelta(days=1):
             return json.loads(dest.read_text(encoding="utf-8"))
     payload = fetch()
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -220,8 +228,8 @@ def fetch_nhl(season: str) -> dict:
         resp.raise_for_status()
         return resp.json()
 
-    current = int(season[4:]) >= _season_end_year(dt.date.today())
-    return _cached_json(config.DATA_RAW / "events" / f"nhl_{season}.json", get, current)
+    complete = dt.datetime(int(season[4:]), 7, 1)
+    return _cached_json(config.DATA_RAW / "events" / f"nhl_{season}.json", get, complete)
 
 
 def fetch_mlb(year: int) -> list[dict]:
@@ -233,8 +241,8 @@ def fetch_mlb(year: int) -> list[dict]:
             team=BLUE_JAYS_ID, start_date=f"{year}-01-01", end_date=f"{year}-12-31"
         )
 
-    current = year >= dt.date.today().year
-    return _cached_json(config.DATA_RAW / "events" / f"mlb_{year}.json", get, current)
+    complete = dt.datetime(year, 12, 1)  # World Series ends by early November
+    return _cached_json(config.DATA_RAW / "events" / f"mlb_{year}.json", get, complete)
 
 
 def fetch_nba(season: str, retries: int = 3) -> dict:
@@ -253,8 +261,8 @@ def fetch_nba(season: str, retries: int = 3) -> dict:
                 time.sleep(wait)
         raise RuntimeError("unreachable")
 
-    current = 2000 + int(season[-2:]) >= _season_end_year(dt.date.today())
-    return _cached_json(config.DATA_RAW / "events" / f"nba_{season}.json", get, current)
+    complete = dt.datetime(2000 + int(season[-2:]), 7, 1)
+    return _cached_json(config.DATA_RAW / "events" / f"nba_{season}.json", get, complete)
 
 
 # --- pipeline ------------------------------------------------------------------------

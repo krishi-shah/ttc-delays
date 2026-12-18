@@ -55,7 +55,9 @@ are in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - **Cleaning:** the yearly delay files are merged into one schema. Free-text station names are
   matched to GTFS stations, and mis-encoded cause descriptions are repaired.
 - **Forecasting:** the target is delay minutes per line and hour for Lines 1, 2 and 4. Features
-  are calendar, lag, weather and event features, built so the model never sees the future.
+  are calendar, lag, weather and event features. Lag features never look inside the test week,
+  but weather uses the observed values, so the model scores are an upper bound on real
+  forecasting accuracy (see METHODOLOGY).
   Seasonal naive, historical mean, Prophet and LightGBM (Tweedie loss, plus quantile models for
   intervals) are compared in a rolling-origin backtest. The COVID period is left out of training.
 - **Game nights:** two-way fixed-effects difference in differences on station-hours, with stations

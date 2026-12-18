@@ -15,6 +15,7 @@ causal:
 
 bundle:
 	uv run python -m src.app.bundle
+	uv run python -m src.report_numbers
 
 anomaly:
 	uv run python -m src.anomaly.detect
