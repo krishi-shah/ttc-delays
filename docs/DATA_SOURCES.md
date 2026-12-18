@@ -110,6 +110,31 @@ Portal: https://open.toronto.ca/dataset/ttc-routes-and-schedules/ · last refres
 * Bus and streetcar code lookups exist only as "Code Descriptions" (no older codes XLSX); subway has both
   `ttc-subway-delay-codes` (XLSX) and "Code Descriptions".
 
+### Delay file contents (checked 2026-12-18)
+
+Raw rows read (all sheets, before cleaning): subway 273,049 (10 files), streetcar 180,937 (13 files),
+bus 820,169 (12 files). Subway "since 2025" CSV: 50,682 rows, 2025-01-01 to 2026-10-31 (matches the brief).
+
+**Header variants** (mapped in `config.COLUMN_MAP`; `_id` and `Incident ID` ignored via `config.IGNORED_COLUMNS`):
+
+* Subway: one layout in every file, `Date, Time, Day, Station, Code, Min Delay, Min Gap, Bound, Line, Vehicle`;
+  the CSV adds CKAN's `_id`.
+* Streetcar and bus 2014 to 2019: `Report Date, Route, Time, Day, Location, Incident, Min Delay, Min Gap, Direction, Vehicle`.
+  Some 2019 sheets use `Delay`/`Gap`, and April 2019 adds `Incident ID` (a numeric category id). One 2018 bus sheet has
+  ` Min Delay` with a leading space.
+* Streetcar and bus 2020 to 2024: `Date` replaces `Report Date`; streetcar (and two 2021 bus sheets) use `Line` and `Bound`.
+* All modes since 2025: `Date, Line, Time, Day, Station, Code, Min Delay, Min Gap, Bound, Vehicle`.
+* Older surface files have no cause code: `Incident` holds a category description (e.g. "Mechanical"), so it maps to
+  `cause_desc` and `cause_code` is null for those years.
+* One stray note ("eglinton east expr") sits in an unnamed column on one row of the bus Dec 2021 sheet; it is dropped.
+
+**Subway `Line` values, since-2025 file** (raw counts): YU 25,688; BD 22,098; SHP 2,000; YU/BD 494; blank 202;
+YUS/BD 117; YUS 13; YU/BD/SHP 11; SRT 7; plus about 40 one-off spellings (`LINE 2 - BLOOR DANFORT`, `LINE1/2`,
+`YU & BD`, bus routes logged by mistake such as `95 YORK MILLS`, `TRANSIT CONTROL`, `999`). After `config.normalize_line`:
+YU 25,702; BD 22,101; SHP 2,000; MULTI 653; OTHER 219; SRT 7.
+Lines 5 (Eglinton, `EC`, 2 rows) and 6 (Finch West, 1 combined row) are effectively absent from this package, so no
+new forecast lines are added.
+
 ## Not yet verified
 
 Weather (ECCC), sports schedules (NHL, NBA, MLB) and GTFS contents are checked in later tasks and recorded here.

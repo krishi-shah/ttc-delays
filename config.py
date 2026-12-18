@@ -47,30 +47,74 @@ _LINE_ALIASES: dict[str, tuple[str, ...]] = {
 LINE_MAP: dict[str, str] = {
     alias: line for line, aliases in _LINE_ALIASES.items() for alias in aliases
 }
-_YU_TOKENS = {"YU", "YUS"}
-_BD_TOKENS = {"BD"}
+# Patterns for free-text line values (e.g. "LINE 2 - BLOOR DANFORT", "YUS/BD/SHP").
+# Bare words that are also station names (SHEPPARD, RT) match only exactly, via LINE_MAP.
+_LINE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "YU": re.compile(r"\bYUS?\b|\bY/U\b|YONGE[- ]UNIVERSITY|\bLINE ?1\b"),
+    "BD": re.compile(r"\bBD\b|\bB/D\b|BLOOR[- ]DANFORT|\bLINE ?2\b|\bLINE ?1 ?/ ?2\b"),
+    "SRT": re.compile(r"\bSRT\b|SCARBOROUGH RT|\bLINE ?3\b"),
+    "SHP": re.compile(r"\bSHP\b|\bSHEP\b|\bLINE ?4\b"),
+}
 
 
 def normalize_line(raw: str | None) -> str:
     """Map a raw TTC line code to YU, BD, SHP, SRT, MULTI or OTHER.
 
-    MULTI marks entries naming both YU and BD (e.g. ``YU/BD``); anything
-    unrecognised, empty or missing becomes OTHER.
+    Exact aliases are tried first, then patterns. A value naming two or more
+    lines (e.g. ``YU/BD``, ``YUS/BD/SHP``) is MULTI; anything unrecognised,
+    empty or missing (bus routes, "TRANSIT CONTROL", "999") is OTHER.
     """
     if raw is None or not isinstance(raw, str):
         return "OTHER"
     key = re.sub(r"\s+", " ", raw.strip().upper())
     if key in LINE_MAP:
         return LINE_MAP[key]
-    tokens = set(re.split(r"[^A-Z0-9]+", key))
-    if tokens & _YU_TOKENS and tokens & _BD_TOKENS:
-        return "MULTI"
-    return "OTHER"
+    found = [line for line, pat in _LINE_PATTERNS.items() if pat.search(key)]
+    if len(found) == 1:
+        return found[0]
+    return "MULTI" if found else "OTHER"
 
 
 # Raw header (lowercased, whitespace-collapsed) -> canonical column, per mode.
-# Filled from the real files in Task 3.
-COLUMN_MAP: dict[str, dict[str, str]] = {"subway": {}, "streetcar": {}, "bus": {}}
+# Built from the distinct headers of every file/sheet on 2026-12-18 (docs/DATA_SOURCES.md).
+_SUBWAY_COLUMNS = {
+    "date": "date",
+    "time": "time",
+    "day": "day",
+    "station": "station_raw",
+    "code": "cause_code",
+    "min delay": "min_delay",
+    "min gap": "min_gap",
+    "bound": "direction",
+    "line": "line_raw",
+    "vehicle": "vehicle",
+}
+_SURFACE_COLUMNS = {
+    "report date": "date",
+    "date": "date",
+    "route": "line_raw",
+    "line": "line_raw",
+    "time": "time",
+    "day": "day",
+    "location": "station_raw",
+    "station": "station_raw",
+    "incident": "cause_desc",  # pre-2025 files hold a category description, not a code
+    "code": "cause_code",
+    "min delay": "min_delay",
+    "delay": "min_delay",
+    "min gap": "min_gap",
+    "gap": "min_gap",
+    "direction": "direction",
+    "bound": "direction",
+    "vehicle": "vehicle",
+}
+COLUMN_MAP: dict[str, dict[str, str]] = {
+    "subway": _SUBWAY_COLUMNS,
+    "streetcar": _SURFACE_COLUMNS,
+    "bus": _SURFACE_COLUMNS,
+}
+# Raw headers dropped on purpose: CKAN row ids and a 2019 numeric incident category id.
+IGNORED_COLUMNS: frozenset[str] = frozenset({"_id", "incident id"})
 
 # --- Weather ------------------------------------------------------------------
 SNOWSTORM_CM = 10.0
