@@ -54,3 +54,8 @@ markers = [
     "network: needs live internet access (deselect with -m 'not network')",
     "slow: long-running model fits",
 ]
+# Deprecation warnings raised inside third-party code (not ours), silenced at their source only.
+filterwarnings = [
+    "ignore::pandas.errors.Pandas4Warning:prophet",
+    "ignore::PendingDeprecationWarning:shap",
+]
