@@ -1,4 +1,4 @@
-.PHONY: setup data train causal anomaly app test lint all
+.PHONY: setup data train causal anomaly bundle app test lint all
 
 setup:
 	uv sync
@@ -8,9 +8,13 @@ data:
 
 train:
 	uv run python -m src.models.train
+	uv run python -m src.app.bundle
 
 causal:
 	uv run python -m src.causal.did
+
+bundle:
+	uv run python -m src.app.bundle
 
 anomaly:
 	uv run python -m src.anomaly.detect
@@ -24,4 +28,4 @@ test:
 lint:
 	uv run ruff check . && uv run ruff format --check .
 
-all: data train causal anomaly
+all: data train causal anomaly bundle
