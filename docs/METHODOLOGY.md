@@ -93,3 +93,131 @@ Treat it as a "plausible upper range" rather than a calibrated 80% band.
 **Weather caveat.** LightGBM and Prophet use observed weather, so their backtest accuracy is an
 upper bound (see above). Since LightGBM only ties the weather-free historical mean, this
 caveat does not change the conclusion.
+
+## Game nights
+
+**Question.** Do Leafs, Raptors and Blue Jays home games add delay at nearby subway stations?
+
+**Design.** The unit is a station-hour, 2019 to Oct 2026, with the COVID window removed
+because games without fans do not test the crowd mechanism.
+* **Treated:** stations within 1 km of Scotiabank Arena or Rogers Centre (Union, King,
+  St Andrew), during a game window: 2 hours before the start to 2 hours after the end of a
+  *completed* home game.
+* **Controls:** stations more than 5 km away. Stations in between are left out.
+* **Comparison:** only the same weekday and clock hours as some game window, so a Tuesday
+  7 p.m. game is compared with other Tuesday evenings.
+* **Estimator:** two-way fixed effects (PanelOLS). Station effects absorb each station's
+  normal level. Hourly-timestamp effects absorb anything city-wide in that hour (weather,
+  system-wide incidents, the post-2021 rise). Standard errors are clustered by station.
+
+**Assumptions.**
+* *Parallel trends:* without games, treated and control stations would move together hour
+  to hour. The event study checks this.
+* *No spillover to controls:* stations more than 5 km away are not affected by the crowds.
+* *SUTVA:* one station's treatment does not change another's outcome.
+
+**Results** (`reports/metrics/did_results.csv`, 200 placebo draws per radius):
+
+| Radius | Treated stations | Effect (min per station-hour) | 95% CI (station-clustered) | Placebo p | Usual level |
+|---|---|---|---|---|---|
+| 1 km (main) | 3 | +0.016 | −0.020 to 0.053 | 0.095 | 0.104 |
+| 0.5 km | 1 (Union) | +0.060 | not reliable (1 cluster) | < 0.005 | 0.152 |
+| 2 km | 8 | +0.015 | −0.003 to 0.034 | 0.010 | 0.102 |
+
+**Plain reading.**
+* **At the main 1 km radius there is no clear game-night effect.** The estimate is small
+  (+0.016 minutes per station-hour) and the placebo p is 0.095.
+* **At Union alone the estimate is +0.060 minutes per station-hour, about 39% above its usual
+  evening level.** No placebo draw out of 200 was as large. In absolute terms that is under
+  half a minute of extra delay across a 7-hour game window.
+* **At 2 km the effect is similar in size to 1 km**, and the placebo p is 0.010.
+
+Taken together: home games may add a small amount of delay at the stations closest to the
+arenas, but the effect is small in minutes, and only Union shows it clearly.
+
+**Event study** (`reports/metrics/event_study_games.csv`, `reports/figures/event_study_games.png`).
+* The coefficients 4–6 hours before the start are close to zero (−0.037 to −0.018); one of the
+  three has a 95% CI that excludes 0. This is roughly consistent with parallel pre-trends.
+* There is no consistent rise during the game. The largest coefficient is +0.132 at four hours
+  after the start, about when crowds leave, but its CI runs from −0.041 to 0.305.
+
+**Placebo.** Every game is moved to a random non-game date with the same weekday and year,
+keeping clock times, and the model is re-fitted 200 times
+(`reports/metrics/placebo_draws.csv`). The p-value is the share of placebo effects at least as
+large as the real one. With 1–8 treated stations, station-clustered standard errors can be far
+too small (with one treated station they are meaningless), so the placebo p is the headline
+significance measure.
+
+**Limitations.**
+* Few treated stations.
+* No attendance data: every final game counts the same.
+* Game end times are assumed to be start + 3 h.
+* NBA start times would be imputed when missing (none were in this data).
+* Delays are attributed to the station named in the log, which may not be where the crowd
+  boards.
+
+## Snowstorms
+
+**Question.** Do snowstorms (10 cm or more of snowfall at Pearson) increase delays, and on
+which lines most?
+
+**Design.** Each storm day is matched to calm days (< 1 cm of snow) on the *same weekday in
+the same month and year*, excluding the day after any storm. Storm days with no such control
+are dropped (1 was). Per line: OLS of daily delay minutes on a storm indicator plus a
+fixed effect per matched set, with standard errors clustered by matched set. The data cover
+2014 to Oct 2026; the Scarborough RT is included only up to its closure on 2023-07-23.
+
+**Results** (`reports/metrics/snow_effects.csv`):
+
+| Line | Extra minutes per storm day | 95% CI | p | Storm days |
+|---|---|---|---|---|
+| YU | +97.6 | −48.1 to 243.2 | 0.19 | 31 |
+| BD | +72.3 | −30.2 to 174.9 | 0.17 | 31 |
+| SHP | +3.3 | −4.5 to 11.1 | 0.41 | 31 |
+| SRT | +62.9 | −29.5 to 155.3 | 0.18 | 23 |
+
+**Plain reading.**
+* Every point estimate is positive, and they are large for the two main lines. But **no line
+  shows a statistically clear effect**: every 95% CI includes zero.
+* The reason is that storm impact is very uneven. A few storms caused very long delays,
+  such as the 807–900-minute weather incidents on 2025-02-16 and the 827-minute ice/snow
+  incident on 2026-01-26 (see Anomalies), while most storm days look ordinary.
+* With 31 storms, that spread is too wide to pin down an average.
+* Sheppard, short and mostly underground, shows almost nothing. The elevated Scarborough RT
+  has a large point estimate on fewer storms.
+
+**Limitations.**
+* Snowfall is measured at Pearson, not along each line.
+* "Storm" is a daily threshold, not a measure of timing or intensity.
+* The ECCC snowfall series has gaps, filled from nearby stations.
+
+## Anomalies
+
+`python -m src.anomaly.detect` (`make anomaly`) works on weekly delay minutes per subway
+station (Monday-start weeks, zero-filled).
+
+**Spikes.** A week is flagged when its minutes exceed the median of the previous 26 weeks
+plus 3 × MAD. The current week is never in its own baseline. The MAD is scaled by 1.4826,
+so 3 means about three robust standard deviations, and floored at 5 minutes, so a quiet
+station does not flag every week with any delay. Delay minutes are very heavy-tailed, so the
+rule still flags 3,467 of about 50,000 station-weeks. The ranked list in
+`reports/metrics/anomalies.csv` (top 50 by minutes above threshold) is the useful output,
+not the raw count.
+
+**Level shifts.** PELT change points (`ruptures`, rbf cost, penalty 10) on each station's
+weekly series give 48 shifts in `reports/metrics/level_shifts.csv`.
+
+**Checking the top 5 against the public record:**
+
+| Station, week of | Minutes | What the data and public record show |
+|---|---|---|
+| McCowan, 2015-02-16 | 1,051 | One 999-minute "high voltage" incident on 2015-02-17 (Scarborough RT). An RT shutdown on Feb 17 was reported by [CTV News](https://toronto.ctvnews.ca/scarborough-rt-shuts-down-again-despite-recently-slowing-trains-1.2262889); the cause was not public at the time. **Match.** |
+| Sheppard West, 2025-02-10 | 1,012 | A 900-minute "weather" incident on 2025-02-16, during the February 2025 storms (51 cm that week at Pearson). The TTC reported no Line 1 service between Eglinton and Bloor–Yonge on Feb 16 and network-wide residual delays ([CP24](https://cp24.com/weather/2025/02/16/live-updates-another-major-snowstorm-hits-the-gtha), [TTC](https://ttc.ca/news/2025/February/TTC-monitoring-weekend-weather)). **Match.** |
+| Woodbine, 2026-01-26 | 907 | An 827-minute "ice/snow" incident on 2026-01-26, the day after Toronto's largest single-day snowfall on record. Line 2 west of Islington was suspended that morning ([CP24](https://www.cp24.com/local/toronto/2026/01/26/toronto-transit-pearson-airport-facing-disruptions-following-massive-snowfall/)). **Match.** |
+| Eglinton, 2025-02-10 | 851 | An 807-minute "weather" incident on 2025-02-16, the same storm and Line 1 closure as Sheppard West. **Match.** |
+| Kennedy, 2015-03-02 | 748 | A 389-minute "force majeure: weather or major event" incident on 2015-03-04. Pearson recorded 5 cm that week. **Not independently confirmed**; the delay log's own cause code is the only source found. |
+
+The level shifts also line up with known events. The Line 1 extension to Vaughan opened on
+2017-12-17, and new change points appear at Vaughan Metropolitan Centre, Finch West and
+Pioneer Village in the week of 2017-12-04, within two weeks. 25 of the 48 shifts fall in
+2021–22, matching the post-COVID rise in delay minutes found in the EDA.

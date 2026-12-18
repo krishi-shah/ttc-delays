@@ -205,6 +205,29 @@ def load_inputs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     return panel, stations, events
 
 
+SNOW_LINES = ("YU", "BD", "SHP", "SRT")
+SRT_LAST_DAY = "2023-07-23"  # Line 3 closed after this date
+
+
+def run_snow() -> pd.DataFrame:
+    """Snowstorm effect per line on daily minutes (2014 onward; SRT only while it ran)."""
+    from src.causal.snow import matched_days, plot_snow_effects, snow_effects
+    from src.eda import daily_minutes
+
+    P = config.DATA_PROCESSED
+    daily = daily_minutes(pd.read_parquet(P / "delays.parquet"))
+    daily = daily[daily["line"].isin(SNOW_LINES)]
+    daily = daily[~((daily["line"] == "SRT") & (daily["date"] > pd.Timestamp(SRT_LAST_DAY)))]
+    matched = matched_days(pd.read_parquet(P / "weather_daily.parquet"), daily)
+    res = snow_effects(matched)
+    order = {ln: i for i, ln in enumerate(SNOW_LINES)}
+    res = res.sort_values("line", key=lambda c: c.map(order)).reset_index(drop=True)
+    res["dropped_storms"] = matched.attrs["dropped_storms"]
+    plot_snow_effects(res)
+    log.info("snow effects:\n%s", res.round(2).to_string(index=False))
+    return res
+
+
 def main(argv: list[str] | None = None) -> pd.DataFrame:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--placebo-draws", type=int, default=N_PLACEBO)
@@ -251,6 +274,9 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     es = event_study(panel, stations, events, config.TREAT_RADIUS_KM)
     es.to_csv(metrics / "event_study_games.csv", index=False)
     plot_event_study(es)
+
+    snow = run_snow()
+    snow.to_csv(metrics / "snow_effects.csv", index=False)
     log.info("DiD results:\n%s", table.round(4).to_string(index=False))
     return table
 
