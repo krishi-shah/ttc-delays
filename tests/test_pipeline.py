@@ -15,7 +15,7 @@ def calls(monkeypatch):
 
 def test_pipeline_step_order(calls):
     pipeline.run()
-    assert calls == ["ttc", "clean_delays", "gtfs", "stations", "weather", "events"]
+    assert calls == ["ttc", "clean_delays", "gtfs", "stations", "weather", "events", "features"]
 
 
 def test_subset_runs_in_canonical_order(calls):

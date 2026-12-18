@@ -18,7 +18,7 @@ import config
 
 log = logging.getLogger("src.pipeline")
 
-ORDER = ["ttc", "clean_delays", "gtfs", "stations", "weather", "events"]
+ORDER = ["ttc", "clean_delays", "gtfs", "stations", "weather", "events", "features"]
 
 
 def _ttc() -> None:
@@ -57,6 +57,12 @@ def _events() -> None:
     events.main()
 
 
+def _features() -> None:
+    from src.features import build
+
+    build.main([])
+
+
 STEPS: dict[str, Callable[[], None]] = {
     "ttc": _ttc,
     "clean_delays": _clean_delays,
@@ -64,6 +70,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "stations": _stations,
     "weather": _weather,
     "events": _events,
+    "features": _features,
 }
 
 # Files each step produces, for the row counts in the log.
@@ -72,6 +79,7 @@ OUTPUTS: dict[str, list[str]] = {
     "stations": ["stations.parquet", "delays.parquet"],
     "weather": ["weather_hourly.parquet", "weather_daily.parquet"],
     "events": ["events.parquet"],
+    "features": ["panel_line_hour.parquet"],
 }
 
 
