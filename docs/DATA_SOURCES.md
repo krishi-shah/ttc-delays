@@ -1,0 +1,115 @@
+# Data sources
+
+All sources are public and free. Checked live on **2026-12-18**. Resource URLs are discovered at
+runtime through the CKAN API (`config.CKAN_BASE`), not hardcoded, because the "since 2025" files are
+refreshed monthly. Downloads are cached in `data/raw/` with the resource's `last_modified` date in the
+filename, so a refreshed file is downloaded again and a stale one is never reused.
+
+## City of Toronto Open Data (CKAN)
+
+API: `https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=<package>`
+
+### `ttc-subway-delay-data`
+
+Portal: https://open.toronto.ca/dataset/ttc-subway-delay-data/ · last refreshed 2026-11-23 · 19 resources
+
+| name | format | last_modified | datastore | resource id |
+|---|---|---|---|---|
+| ttc-subway-delay-codes | XLSX | 2022-04-06 |  | `3900e649-f31e-4b79-9f20-4731bbfd94f7` |
+| ttc-subway-delay-data-readme | XLSX | 2022-04-06 |  | `ca43ac3d-3940-4315-889b-a9375e7b8aa4` |
+| ttc-subway-delay-jan-2014-april-2017 | XLSX | 2022-04-06 |  | `8ca4a6ed-5e7e-4b9d-b950-bf45e4b2fe20` |
+| ttc-subway-delay-may-december-2017 | XLSX | 2022-04-06 |  | `e2ee9f63-3130-4d6a-a259-ce79c9c2f1bc` |
+| ttc-subway-delay-data-2018 | XLSX | 2022-04-06 |  | `32bd0973-e83d-4df1-8219-c8c55cf34c6d` |
+| ttc-subway-delay-data-2019 | XLSX | 2022-04-06 |  | `1df6aace-fa16-40e9-a0d3-416a912bfaf1` |
+| ttc-subway-delay-data-2020 | XLSX | 2022-04-06 |  | `1ba66ead-cddf-453d-859d-b349d3286f02` |
+| ttc-subway-delay-data-2021 | XLSX | 2022-04-06 |  | `c6e4f5eb-6ed7-4db1-944f-87406faa5a09` |
+| ttc-subway-delay-data-2022 | XLSX | 2023-01-23 |  | `441143ca-8194-44ce-a954-19f8141817c7` |
+| ttc-subway-delay-data-2023 | XLSX | 2024-01-18 |  | `2fbec48b-33d9-4897-a572-96c9f002d66a` |
+| ttc-subway-delay-data-2024 | XLSX | 2025-01-21 |  | `2ee1a65c-da06-4ad1-bdfb-b1a57701e46a` |
+| TTC Subway Delay Data since 2025 | XLSX |  | yes | `6088e14f-e46e-4f5c-9daa-dea1359ad396` |
+| TTC Subway Delay Data since 2025.csv | CSV | 2026-11-23 |  | `0b6e5c52-e993-46d6-8d74-8602ee224457` |
+| TTC Subway Delay Data since 2025.xml | XML | 2026-11-23 |  | `021e6a9d-d31e-436a-bea5-72461f3faa3b` |
+| TTC Subway Delay Data since 2025.json | JSON | 2026-11-23 |  | `fed58a09-14bc-403f-9166-00397c7822a7` |
+| Code Descriptions | XLSX |  | yes | `9e9efbb6-3a2f-4934-ac94-9150ecaeb548` |
+| Code Descriptions.csv | CSV | 2025-04-07 |  | `b2d8f5e0-0997-46b5-8abd-caa685a0290b` |
+| Code Descriptions.xml | XML | 2025-04-07 |  | `17c3d86c-0691-4227-b546-eda280ef6fec` |
+| Code Descriptions.json | JSON | 2025-04-07 |  | `5bfef644-1bd8-4b8a-849b-95697c845cdc` |
+
+### `ttc-streetcar-delay-data`
+
+Portal: https://open.toronto.ca/dataset/ttc-streetcar-delay-data/ · last refreshed 2026-11-23 · 21 resources
+
+| name | format | last_modified | datastore | resource id |
+|---|---|---|---|---|
+| ttc-streetcar-delay-data-readme | XLSX | 2022-04-05 |  | `0fe61851-c67b-49bc-8c27-3a89b33b43af` |
+| ttc-streetcar-delay-data-2014 | XLSX | 2022-04-05 |  | `09c9096f-b1bb-47fa-b2fd-55362d8e2bbd` |
+| ttc-streetcar-delay-data-2015 | XLSX | 2022-04-05 |  | `1ca48483-80b3-473b-9b0b-8c633b071054` |
+| ttc-streetcar-delay-data-2016 | XLSX | 2022-04-05 |  | `62714aea-ce26-4aac-9e61-c6bb9d09fc0e` |
+| ttc-streetcar-delay-data-2017 | XLSX | 2022-04-05 |  | `a6a730a7-25d1-4e77-98e7-cc14e79fd5f6` |
+| ttc-streetcar-delay-data-2018 | XLSX | 2022-04-05 |  | `75bae9cb-b5ec-483e-b339-ba2d0002dd88` |
+| ttc-streetcar-delay-data-2019 | XLSX | 2022-04-05 |  | `437a5889-2bc9-4bd3-9561-0ae4a9722655` |
+| ttc-streetcar-delay-data-2020\t | XLSX | 2022-04-12 |  | `71b8b735-8a89-45a9-afb0-3edc38b2fad9` |
+| ttc-streetcar-delay-data-2021 | XLSX | 2022-04-06 |  | `ecc4f0a8-25e6-40d8-ae70-8006e38c4f9a` |
+| ttc-streetcar-delay-data-2020 | XLSX | 2022-04-05 |  | `082d481b-f94f-4dee-9a5f-08eb9784053e` |
+| ttc-streetcar-delay-data-2022 | XLSX | 2023-01-23 |  | `28547222-35fe-48b6-ac4b-ccc67d286393` |
+| ttc-streetcar-delay-data-2023 | XLSX | 2024-01-18 |  | `472d838d-e41a-4616-a11b-585d26d59777` |
+| ttc-streetcar-delay-data-2024 | XLSX | 2025-01-21 |  | `5f527714-2284-437b-958b-c02b6f21eb9d` |
+| TTC Streetcar Delay Data since 2025 | XLSX |  | yes | `7d545629-745c-4fbf-a348-76692bb2772d` |
+| TTC Streetcar Delay Data since 2025.csv | CSV | 2026-11-23 |  | `cf2fdd12-6f0e-4644-aae7-0bbfc31df031` |
+| TTC Streetcar Delay Data since 2025.xml | XML | 2026-11-23 |  | `e0e35789-0ac4-4042-9c5b-d1cd9f7e180e` |
+| TTC Streetcar Delay Data since 2025.json | JSON | 2026-11-23 |  | `6f3c2a92-a348-41e4-b31c-15dcb14d50bf` |
+| Code Descriptions | XLSX |  | yes | `b1fc714c-c533-424c-8ce4-4994e9c6fb1d` |
+| Code Descriptions.csv | CSV | 2025-04-07 |  | `06d13be4-a8b7-4365-ac68-2169de8e0630` |
+| Code Descriptions.xml | XML | 2025-04-07 |  | `b52ce141-2d85-40b0-9eb8-d197619aa5ff` |
+| Code Descriptions.json | JSON | 2025-04-07 |  | `4f2f6528-3c3b-4dd8-91c4-b71fba78f457` |
+
+### `ttc-bus-delay-data`
+
+Portal: https://open.toronto.ca/dataset/ttc-bus-delay-data/ · last refreshed 2026-11-23 · 20 resources
+
+| name | format | last_modified | datastore | resource id |
+|---|---|---|---|---|
+| ttc-bus-delay-data-readme | XLSX | 2022-04-05 |  | `71bb1283-7388-4d23-aa4e-0f393a80abce` |
+| ttc-bus-delay-data-2014 | XLSX | 2022-04-05 |  | `97b66e92-3587-4436-bd2b-bf12bc0cf683` |
+| ttc-bus-delay-data-2015 | XLSX | 2022-04-05 |  | `8244e87c-e1fe-49d0-82d0-7facc3a07a7c` |
+| ttc-bus-delay-data-2016 | XLSX | 2022-04-05 |  | `f01fd30e-c0f0-440e-a26a-fc35c4035710` |
+| ttc-bus-delay-data-2017 | XLSX | 2022-04-05 |  | `f500350d-1fe0-40da-9da7-aeeba7af1f9f` |
+| ttc-bus-delay-data-2018 | XLSX | 2022-04-05 |  | `99c5d4de-a959-4afc-9299-3699a2c193b9` |
+| ttc-bus-delay-data-2019 | XLSX | 2022-04-05 |  | `b44b34c5-8dca-4e56-a70d-7d6666e02d3f` |
+| ttc-bus-delay-data-2020 | XLSX | 2022-04-05 |  | `e5f6e6cb-2b9f-4436-aab7-283e9460bc8f` |
+| ttc-bus-delay-data-2021 | XLSX | 2022-04-06 |  | `94c11eb2-1465-47a2-b321-61f1e258f5a3` |
+| ttc-bus-delay-data-2022 | XLSX | 2023-01-23 |  | `3b3c2673-5231-4aac-8b6a-dc558dce588c` |
+| ttc-bus-delay-data-2023 | XLSX | 2024-01-18 |  | `10802a64-9ac0-4f2e-9538-04800a399d1e` |
+| ttc-bus-delay-data-2024 | XLSX | 2025-01-21 |  | `7823b829-9952-4e4c-ac8f-0fe2ef53901c` |
+| TTC Bus Delay Data since 2025 | XLSX |  | yes | `c3451ac9-c04a-4645-bd80-0e2a3b7d7199` |
+| TTC Bus Delay Data since 2025.csv | CSV | 2026-11-23 |  | `b5725365-9252-4bfe-b6f4-cda7ddf74341` |
+| TTC Bus Delay Data since 2025.xml | XML | 2026-11-23 |  | `7124b998-bcaa-49a1-91d9-ee4e7137704f` |
+| TTC Bus Delay Data since 2025.json | JSON | 2026-11-23 |  | `69a35f47-9f24-4080-8d52-708b040e6300` |
+| Code Descriptions | XLSX |  | yes | `816f2214-97e2-4c4b-820e-24b425ed08e0` |
+| Code Descriptions.csv | CSV | 2025-04-07 |  | `874ae66c-9f6f-443f-91e0-1d37d416e0d8` |
+| Code Descriptions.xml | XML | 2025-04-07 |  | `efecb2d3-018f-49c9-887c-2d83d7c8f3c3` |
+| Code Descriptions.json | JSON | 2025-04-07 |  | `1fd9edd5-fc3a-4c1d-b524-95efcdc8eb8a` |
+
+### `ttc-routes-and-schedules`
+
+Portal: https://open.toronto.ca/dataset/ttc-routes-and-schedules/ · last refreshed 2026-12-11 · 1 resources
+
+| name | format | last_modified | datastore | resource id |
+|---|---|---|---|---|
+| TTC Routes and Schedules Data | ZIP | 2026-12-11 |  | `cfb6b2b8-6191-41e3-bda1-b175c51148cb` |
+
+### Notes vs. the project brief (§3.1, §3.4)
+
+* All four packages matched the brief on 2026-12-18; no config changes needed.
+* Each "since 2025" table and "Code Descriptions" exists both as a CKAN datastore resource (URL is
+  `.../datastore/dump/<id>`, no `last_modified`) and as CSV/JSON/XML files. The pipeline downloads the CSV;
+  the datastore dump / `datastore_search` is the fallback if a download is refused.
+* Streetcar has two 2020 resources: `ttc-streetcar-delay-data-2020\t` (trailing tab, file
+  `ttc-streetcar-delay-data-202009.xlsx`) and `ttc-streetcar-delay-data-2020`. Names are stripped on load
+  and rows are deduplicated after cleaning.
+* Bus and streetcar code lookups exist only as "Code Descriptions" (no older codes XLSX); subway has both
+  `ttc-subway-delay-codes` (XLSX) and "Code Descriptions".
+
+## Not yet verified
+
+Weather (ECCC), sports schedules (NHL, NBA, MLB) and GTFS contents are checked in later tasks and recorded here.
